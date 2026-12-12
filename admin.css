@@ -2,21 +2,21 @@
 
 :root {
     --white: #ffffff;
-    --background: #fafaf7;
-    --surface: #f5f4ef;
-    --surface-two: #eeede6;
-    --olive: #66745a;
-    --olive-dark: #536247;
-    --olive-light: #edf0e9;
-    --sage: #a0a98f;
-    --charcoal: #252821;
-    --text: #30332d;
-    --muted: #85877f;
-    --border: #e9e8e1;
+    --background: #faf8f5;
+    --surface: #fff3ea;
+    --surface-two: #fff8f3;
+    --olive: #f36b35;
+    --olive-dark: #e45726;
+    --olive-light: #fff0e8;
+    --sage: #ffb16f;
+    --charcoal: #292b29;
+    --text: #414141;
+    --muted: #77736f;
+    --border: #ece8e3;
     --green: #278653;
     --red: #c84b43;
     --amber: #b98235;
-    --shadow: 0 8px 28px rgba(37, 37, 37, 0.045);
+    --shadow: 0 8px 28px rgba(41, 43, 41, 0.045);
     --sidebar-width: 260px;
 }
 
