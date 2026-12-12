@@ -433,25 +433,22 @@
         $("#troviaCommPanel").classList.remove("open");
     }
 
-    async function verifyAdmin() {
-        const { data: sessionData, error: sessionError } =
-            await client.auth.getSession();
-
-        if (sessionError || !sessionData.session) {
+    async function verifyAdmin(user) {
+        if (!user?.id) {
             throw new Error("Please log in to the admin portal first.");
         }
 
-        currentUser = sessionData.session.user;
+        currentUser = user;
 
-        const { data: role, error } = await client
-            .from("user_roles")
-            .select("role")
-            .eq("user_id", currentUser.id)
-            .eq("role", "admin")
-            .maybeSingle();
+        // Keep communications authorization aligned with admin.js.
+        // TROVIA admins are registered in admin_users and verified
+        // by the is_plug_admin() security-definer function.
+        const { data, error } = await client.rpc("is_plug_admin");
 
         if (error) throw error;
-        if (!role) throw new Error("This account is not authorised as an admin.");
+        if (data !== true) {
+            throw new Error("This account is not authorised as a TROVIA administrator.");
+        }
     }
 
     async function loadCustomers() {
@@ -774,6 +771,27 @@
         );
     }
 
+    let initializedAdminId = null;
+
+    async function activateForSession(session) {
+        if (!session?.user) {
+            currentUser = null;
+            initializedAdminId = null;
+            const panel = $("#troviaCommPanel");
+            if (panel) panel.classList.remove("open");
+            return;
+        }
+
+        await verifyAdmin(session.user);
+
+        if (initializedAdminId === currentUser.id) return;
+
+        initializedAdminId = currentUser.id;
+        addStyles();
+        createPanel();
+        console.log("TROVIA Communications initialized for verified admin.");
+    }
+
     async function initialize() {
         try {
             if (!window.supabase?.createClient) {
@@ -785,12 +803,35 @@
                 SUPABASE_KEY
             );
 
-            await verifyAdmin();
+            const { data, error } = await client.auth.getSession();
+            if (error) throw error;
 
-            addStyles();
-            createPanel();
+            if (data.session) {
+                await activateForSession(data.session);
+            }
 
-            console.log("TROVIA Communications initialized.");
+            // The admin page is often opened before login. Listen for the
+            // later sign-in event so the communications panel is activated
+            // without requiring a page refresh.
+            client.auth.onAuthStateChange((event, session) => {
+                if (event === "SIGNED_OUT") {
+                    currentUser = null;
+                    initializedAdminId = null;
+                    const panel = $("#troviaCommPanel");
+                    if (panel) panel.classList.remove("open");
+                    return;
+                }
+
+                if (session?.user) {
+                    Promise.resolve()
+                        .then(() => activateForSession(session))
+                        .catch(error => {
+                            currentUser = null;
+                            initializedAdminId = null;
+                            console.error("TROVIA Communications authorization:", error);
+                        });
+                }
+            });
 
         } catch (error) {
             console.error("TROVIA Communications:", error);
