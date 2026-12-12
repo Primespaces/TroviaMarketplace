@@ -503,7 +503,7 @@ footer strong{color:var(--orange);font-family:Manrope,sans-serif;font-size:19px;
 /* TROVIA SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://djncwfwrjdvpcjwwzsui.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4MqW4L4i0YSmEu5AsytG7A_LwK0RPGi";
-const AUTH_REDIRECT_URL = "https://primespaces.github.io/prime-cribs/post.html";
+const AUTH_REDIRECT_URL = window.location.origin + window.location.pathname;
 
 /* Correct Supabase Storage bucket ID */
 const STORAGE_BUCKET = "property-photos";
