@@ -28,27 +28,30 @@ Scope: repository source review only. No production files or database records ha
    - The main admin dashboard's data-loading list and admin action code do not reference `trade_listings`.
    - This leaves the approval/moderation path unimplemented in the checked-in admin code.
 
-3. **Customer communications depend on resources not present in the checked-in repository schema.**
-   - `admin-communications.js` references `customer_profiles`, `marketplace_messages`, and `marketplace_notifications`.
-   - The checked-in marketplace migration does not create these tables.
-   - It links customers to `customer-dashboard.html`, which is not present in the repository root.
-   - The live Supabase schema must be checked before changing or creating database objects; the checked-in SQL may not represent the latest live schema.
+3. **Customer portal page is missing even though its live database infrastructure exists.**
+   - The live schema inventory supplied on 12 December 2026 confirms `customer_profiles`, `marketplace_messages`, and `marketplace_notifications` exist.
+   - `admin-communications.js` links customers to `customer-dashboard.html`, which is not present in the repository root.
+   - Guest inquiries currently omit `customer_id`, so they are not linked to a signed-in customer account.
 
-4. **Trade-In database migration is absent from the checked-in SQL.**
+4. **Trade-In database table is absent from the supplied live schema inventory.**
    - Frontend code inserts and reads `trade_listings`.
-   - Neither checked-in SQL file defines that table or its RLS policies.
-   - Verify the live database and any separately run migrations before deciding whether a migration is actually missing.
+   - The user-supplied live table/column inventory on 12 December 2026 does not include this table.
+   - RLS and any separately run migrations still need inspection before creating it.
+
+5. **Admin reports table is absent from the supplied live schema inventory.**
+   - `admin.js` requests `user_reports` during dashboard refresh.
+   - The user-supplied live inventory does not include `user_reports`; the dashboard's report section may therefore fail to load until the intended reports workflow is confirmed and the table/policies are implemented.
 
 ### Medium priority
 
-5. **Homepage logo asset issue resolved on the audit branch.**
+6. **Homepage logo asset issue resolved on the audit branch.**
    - The missing image references were replaced with a text wordmark consistent with the marketplace header. A final brand image can be added later if the owner supplies the approved logo asset.
 
-6. **Authentication redirect is now deployment-aware on the audit branch.**
+7. **Authentication redirect is now deployment-aware on the audit branch.**
    - `post.html` derives `AUTH_REDIRECT_URL` from the current page origin and path.
    - The final deployed TROVIA URL must still be added to the Supabase Auth redirect allow-list.
 
-7. **Legacy property SQL does not match the current posting code.**
+8. **Legacy property SQL does not match the current posting code.**
    - The checked-in `database.sql` defines `landlord_id` and `rent` as required.
    - Current `post.html` inserts `owner_id`, nullable `rent`, and `sale_price`.
    - The live property table may already have been migrated; do not run the legacy SQL against production.
@@ -72,3 +75,16 @@ The checked-in marketplace migration grants anonymous inquiry inserts on the lis
 ## Visual consistency
 
 The admin dashboard had retained an olive/sage color system while the homepage, marketplace and posting page use the orange/ivory TROVIA identity. The admin CSS theme tokens have now been aligned with the orange palette on the audit branch; semantic green success indicators remain green.
+
+## Live Supabase schema inventory supplied by the owner (12 December 2026)
+
+The owner supplied a live `information_schema.columns` inventory. It confirms these resources exist: `admin_users`, `customer_profiles`, `customer_notification_preferences`, `marketplace_admin_notes`, `marketplace_categories`, `marketplace_inquiries`, `marketplace_listings`, `marketplace_messages`, `marketplace_notifications`, `marketplace_transactions`, `properties`, and `provider_profiles`.
+
+The supplied inventory does not list `trade_listings`, `user_reports`, `user_roles`, or a customer dashboard page (the last is a repository file, not a database table). This is a column inventory only: it does not establish RLS policies, grants, foreign keys, check constraints, triggers, storage bucket configuration, or Auth redirect allow-lists. Inspect those before applying database changes.
+
+Confirmed column alignment from the supplied inventory:
+- `marketplace_messages` includes the columns used by the admin communications module.
+- `marketplace_notifications` includes the columns used by the admin communications module.
+- `marketplace_admin_notes` includes the columns used by the admin dashboard.
+- `properties` includes `owner_id`, `photo_urls`, and `sale_price` used by the current posting form.
+- `marketplace_inquiries.customer_id` exists and is nullable, allowing both guest and registered-customer inquiries.
