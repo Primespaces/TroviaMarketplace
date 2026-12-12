@@ -8,6 +8,8 @@ Scope: repository source review only. No production files or database records ha
 
 ### Fixed on the audit branch
 
+- **Legacy SQL safety label:** added a clear warning to `database.sql` that it is a historical Prime Cribs schema and must not be run as a current TROVIA migration without reviewing the live database first.
+
 - **Homepage branding asset:** removed the two references to a missing `prime cribs/trovia-logo.png` file and replaced them with the TROVIA wordmark, matching the marketplace page. The repository contains no logo image asset at present.
 - **Admin visual theme:** changed the admin dashboard's olive/sage theme tokens to TROVIA's orange, ivory and charcoal palette while preserving semantic green success/status colors.
 
