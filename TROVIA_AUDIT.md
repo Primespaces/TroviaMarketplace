@@ -41,9 +41,9 @@ Scope: repository source review only. No production files or database records ha
    - No matching `prime cribs` directory appears in the root listing.
    - Replace the reference only after identifying the actual intended logo asset.
 
-6. **Authentication redirect still points to the former GitHub Pages URL.**
-   - `post.html` sets `AUTH_REDIRECT_URL` to `https://primespaces.github.io/prime-cribs/post.html`.
-   - Update this only after confirming the final GitHub Pages URL and Supabase Auth redirect allow-list.
+6. **Authentication redirect is now deployment-aware on the audit branch.**
+   - `post.html` derives `AUTH_REDIRECT_URL` from the current page origin and path.
+   - The final deployed TROVIA URL must still be added to the Supabase Auth redirect allow-list.
 
 7. **Legacy property SQL does not match the current posting code.**
    - The checked-in `database.sql` defines `landlord_id` and `rent` as required.
@@ -61,3 +61,7 @@ Scope: repository source review only. No production files or database records ha
 
 - The public inquiry form in `marketplace.html` sends listing ID, name, phone, message and status, but does not send a signed-in `customer_id`. Consequently, inquiries submitted through this form are not linked to an authenticated customer account, even though the database column is available. The guest inquiry flow should remain intact while account linking is added safely.
 - The checked-in Trade-In implementation is currently a single-listing submission and browse flow. The planned multi-item exchange workflow (select multiple owned listings, optional cash, ownership checks and reservation/locking of every offered item) is not present in the current frontend or admin workflow and needs a dedicated transactional design before launch.
+
+## Guest inquiry permissions check
+
+The checked-in marketplace migration grants anonymous inquiry inserts on the listing/customer/name/phone/message columns and defines `status` with a database default of `new`. The marketplace form previously sent `status` explicitly, which could fail under the narrower column-level grant. The form now omits that field and lets the database default apply.
