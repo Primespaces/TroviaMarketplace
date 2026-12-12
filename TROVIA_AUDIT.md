@@ -8,6 +8,9 @@ Scope: repository source review only. No production files or database records ha
 
 ### Fixed on the audit branch
 
+- **Homepage branding asset:** removed the two references to a missing `prime cribs/trovia-logo.png` file and replaced them with the TROVIA wordmark, matching the marketplace page. The repository contains no logo image asset at present.
+- **Admin visual theme:** changed the admin dashboard's olive/sage theme tokens to TROVIA's orange, ivory and charcoal palette while preserving semantic green success/status colors.
+
 - **Admin communications authorization and login lifecycle:** updated `admin-communications.js` to use the same `is_plug_admin()` authorization function as the main admin portal. The communications panel now also listens for a successful sign-in, so opening the admin page before logging in no longer permanently prevents the panel from initializing. This change is committed only to the audit branch and has been source-verified; it still needs browser testing against the live Supabase project.
 
 ### High priority
@@ -36,10 +39,8 @@ Scope: repository source review only. No production files or database records ha
 
 ### Medium priority
 
-5. **Homepage logo path does not resolve against the repository root listing.**
-   - `index.html` references `prime cribs/trovia-logo.png` in two places.
-   - No matching `prime cribs` directory appears in the root listing.
-   - Replace the reference only after identifying the actual intended logo asset.
+5. **Homepage logo asset issue resolved on the audit branch.**
+   - The missing image references were replaced with a text wordmark consistent with the marketplace header. A final brand image can be added later if the owner supplies the approved logo asset.
 
 6. **Authentication redirect is now deployment-aware on the audit branch.**
    - `post.html` derives `AUTH_REDIRECT_URL` from the current page origin and path.
@@ -65,3 +66,7 @@ Scope: repository source review only. No production files or database records ha
 ## Guest inquiry permissions check
 
 The checked-in marketplace migration grants anonymous inquiry inserts on the listing/customer/name/phone/message columns and defines `status` with a database default of `new`. The marketplace form previously sent `status` explicitly, which could fail under the narrower column-level grant. The form now omits that field and lets the database default apply.
+
+## Visual consistency
+
+The admin dashboard had retained an olive/sage color system while the homepage, marketplace and posting page use the orange/ivory TROVIA identity. The admin CSS theme tokens have now been aligned with the orange palette on the audit branch; semantic green success indicators remain green.
