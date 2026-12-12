@@ -6,13 +6,16 @@ Scope: repository source review only. No production files or database records ha
 
 ## Confirmed repository-level issues
 
+### Fixed on the audit branch
+
+- **Admin communications authorization and login lifecycle:** updated `admin-communications.js` to use the same `is_plug_admin()` authorization function as the main admin portal. The communications panel now also listens for a successful sign-in, so opening the admin page before logging in no longer permanently prevents the panel from initializing. This change is committed only to the audit branch and has been source-verified; it still needs browser testing against the live Supabase project.
+
 ### High priority
 
-1. **Admin communications authorization is inconsistent.**
-   - The main admin portal authorizes through `is_plug_admin()`, which checks `admin_users`.
-   - `admin-communications.js` instead requires `user_roles.role = 'admin'`.
-   - The checked-in marketplace SQL constrains `user_roles.role` to seller/provider/equipment/tasker/property-owner roles and does not allow `admin`.
-   - Result: the communications module's own authorization check conflicts with the main admin authorization design.
+1. **Admin communications authorization is now aligned on the audit branch.**
+   - The main admin portal and communications module both use `is_plug_admin()`, which checks `admin_users`.
+   - The communications module now listens for sign-in events and can initialize after the administrator logs in.
+   - Browser testing against the live Supabase project is still required.
 
 2. **Trade-In moderation is not wired into the admin dashboard.**
    - The posting page inserts into `trade_listings`.
@@ -53,3 +56,8 @@ Scope: repository source review only. No production files or database records ha
 - Static source review is not equivalent to browser testing or live Supabase verification.
 - Before database changes, compare all relevant live table columns, constraints, RLS policies, storage buckets, and Auth redirect settings with the application code.
 - No Supabase schema changes, user-data changes, or production deployments have been performed as part of this audit.
+
+## Additional confirmed gaps
+
+- The public inquiry form in `marketplace.html` sends listing ID, name, phone, message and status, but does not send a signed-in `customer_id`. Consequently, inquiries submitted through this form are not linked to an authenticated customer account, even though the database column is available. The guest inquiry flow should remain intact while account linking is added safely.
+- The checked-in Trade-In implementation is currently a single-listing submission and browse flow. The planned multi-item exchange workflow (select multiple owned listings, optional cash, ownership checks and reservation/locking of every offered item) is not present in the current frontend or admin workflow and needs a dedicated transactional design before launch.
