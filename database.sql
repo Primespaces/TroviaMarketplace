@@ -1,7 +1,10 @@
--- ==========================================
--- PRIME CRIBS DATABASE
--- Property listings and approval system
--- ==========================================
+-- =====================================================
+-- LEGACY PROPERTY SCHEMA — DO NOT RUN AS A TROVIA MIGRATION
+-- Historical Prime Cribs schema retained for reference.
+-- It uses landlord_id/rent and does not match the current
+-- TROVIA posting form's owner_id/sale_price structure.
+-- Apply only after reviewing the live Supabase schema.
+-- =====================================================
 
 -- 1. CREATE PROPERTIES TABLE
 
