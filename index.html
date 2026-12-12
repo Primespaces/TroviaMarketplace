@@ -67,13 +67,11 @@ img{max-width:100%;display:block}
   align-items:center;
   flex-shrink:0;
   line-height:1;
+  color:var(--ink);
+  font:800 29px/1 Manrope,sans-serif;
+  letter-spacing:-1.7px;
 }
-.logo img{
-  width:150px;
-  height:58px;
-  object-fit:contain;
-  object-position:left center;
-}
+.logo span{color:var(--orange)}
 .nav-links{display:flex;align-items:center;gap:28px}
 .nav-links a{
   font-size:13px;font-weight:700;color:#5C5955;
@@ -439,7 +437,6 @@ footer{background:#252321;color:white;padding:48px 0 21px}
 }
 @media(max-width:760px){
   .nav-wrap{min-height:68px}
-  .logo img{width:125px;height:52px}
   .menu-toggle{display:block}
   .nav-links{
     display:none;position:absolute;top:68px;left:0;right:0;
@@ -490,7 +487,7 @@ footer{background:#252321;color:white;padding:48px 0 21px}
 <header class="site-header">
   <div class="container nav-wrap">
     <a href="index.html" class="logo" aria-label="TROVIA homepage">
-      <img src="prime cribs/trovia-logo.png" alt="TROVIA">
+      TROVIA<span>.</span>
     </a>
 
     <button class="menu-toggle" id="menu-toggle" type="button"
@@ -831,7 +828,7 @@ footer{background:#252321;color:white;padding:48px 0 21px}
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="logo" href="index.html" aria-label="TROVIA homepage">
-          <img src="prime cribs/trovia-logo.png" alt="TROVIA">
+          TROVIA<span>.</span>
         </a>
         <p>Your connection to properties, products, services, hire opportunities, taskers and Trade-In exchanges across Kenya.</p>
       </div>
