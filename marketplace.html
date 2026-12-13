@@ -93,7 +93,12 @@ nav a.nav-post:hover{background:var(--orange-dark);color:white}
 .market-listing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:20px}
 .listing-card{overflow:hidden;background:white;border:1px solid var(--border);border-radius:15px;transition:.22s ease}
 .listing-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.listing-photo-gallery{background:var(--orange-light)}
 .listing-image{width:100%;height:195px;display:block;object-fit:cover;background:var(--orange-light)}
+.listing-photo-thumbs{display:flex;gap:7px;padding:8px 9px;overflow-x:auto;background:#fff}
+.listing-photo-thumb{flex:0 0 54px;width:54px;height:46px;padding:2px;border:1px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;overflow:hidden}
+.listing-photo-thumb[aria-pressed="true"]{border:2px solid var(--orange)}
+.listing-photo-thumb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
 .listing-content{padding:16px}
 .listing-category{display:inline-block;color:var(--orange-dark);background:var(--orange-light);padding:5px 9px;border-radius:5px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
 .listing-content h3{font-family:Manrope,sans-serif;font-size:16px;line-height:1.4;margin:10px 0 7px;overflow-wrap:anywhere}
@@ -146,6 +151,12 @@ footer{padding:35px 0 23px;background:#292B29;color:#DADDD5;text-align:center;fo
 .listing-modal{position:relative;width:min(600px,100%);max-height:90vh;overflow:auto;padding:25px;border-radius:16px;background:white;box-shadow:0 25px 70px rgba(0,0,0,.22)}
 .modal-close{position:absolute;top:12px;right:15px;z-index:2;width:35px;height:35px;border:0;border-radius:50%;background:var(--orange-light);color:var(--orange-dark);font-size:23px}
 .listing-modal img{width:100%;max-height:270px;object-fit:cover;border-radius:11px;margin:15px 0}
+.modal-photo-gallery{margin:10px 0 17px}
+.listing-modal .modal-main-image{display:block;width:100%;height:270px;max-height:none;object-fit:contain;background:#F7F5EF;border-radius:11px;margin:0}
+.modal-photo-thumbs{display:flex;gap:8px;overflow-x:auto;padding:9px 1px 3px}
+.listing-modal .modal-photo-thumb{flex:0 0 68px;width:68px;height:58px;padding:2px;border:1px solid var(--border);border-radius:8px;background:white;cursor:pointer;margin:0;overflow:hidden}
+.listing-modal .modal-photo-thumb[aria-pressed="true"]{border:2px solid var(--orange)}
+.listing-modal .modal-photo-thumb img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:5px;margin:0}
 .listing-modal h2{font-family:Manrope,sans-serif;font-size:23px;line-height:1.35;padding-right:35px;margin-top:8px}
 .modal-category{display:inline-block;padding:5px 9px;border-radius:5px;background:var(--orange-light);color:var(--orange-dark);font-size:10px;font-weight:800;text-transform:uppercase}
 .modal-price{color:var(--orange-dark);font-size:20px;font-weight:800;margin:10px 0}
@@ -640,12 +651,14 @@ const encodedPath=clean.split("/").map(encodeURIComponent).join("/");
 return `${SUPABASE_URL}/storage/v1/object/public/${encodeURIComponent(MEDIA_STORAGE_BUCKET)}/${encodedPath}`;
 }
 
-function getPhoto(item,isProperty){
-for(const path of getPhotoPaths(item,isProperty)){
-const url=resolvePhoto(path,isProperty,item.recordType==="trade");
-if(url)return url;
+function getPhotos(item,isProperty){
+return getPhotoPaths(item,isProperty)
+.map(path=>resolvePhoto(path,isProperty,item.recordType==="trade"))
+.filter(Boolean);
 }
-return "";
+
+function getPhoto(item,isProperty){
+return getPhotos(item,isProperty)[0]||"";
 }
 
 function getFallbackPhoto(item){
@@ -863,7 +876,8 @@ resultsContainer.innerHTML=`
 ${items.map((item,index)=>{
 const isProperty=isPropertyListing(item);
 const isTrade=item.recordType==="trade";
-const photo=getPhoto(item,isProperty)||getFallbackPhoto(item);
+const photos=getPhotos(item,isProperty);
+const photo=photos[0]||getFallbackPhoto(item);
 const title=escapeHTML(item.title||"Untitled listing");
 const location=escapeHTML(item.location||"Location not provided");
 const category=escapeHTML(categoryLabel(listingCategory(item)));
@@ -888,9 +902,21 @@ ${estimate}
 `;
 }
 
+const photoGallery=`
+<div class="listing-photo-gallery">
+<img class="listing-image" src="${escapeHTML(photo)}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'">
+${photos.length>1?`
+<div class="listing-photo-thumbs" aria-label="More listing photos">
+${photos.map((url,photoIndex)=>`
+<button class="listing-photo-thumb" type="button" data-photo-src="${escapeHTML(url)}" aria-label="Show photo ${photoIndex+1}" aria-pressed="${photoIndex===0}">
+<img src="${escapeHTML(url)}" alt="" loading="lazy">
+</button>`).join("")}
+</div>`:""}
+</div>`;
+
 return`
 <article class="listing-card">
-<img class="listing-image" src="${escapeHTML(photo)}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'">
+${photoGallery}
 <div class="listing-content">
 <div class="listing-category">${category}</div>
 <h3>${title}</h3>
@@ -912,6 +938,16 @@ ${tradeDetails}
 </div>`;
 
 const visibleItems=items;
+resultsContainer.querySelectorAll(".listing-photo-thumb").forEach(button=>{
+button.addEventListener("click",()=>{
+const gallery=button.closest(".listing-photo-gallery");
+const mainImage=gallery?.querySelector(".listing-image");
+if(mainImage)mainImage.src=button.dataset.photoSrc;
+gallery?.querySelectorAll(".listing-photo-thumb").forEach(thumb=>{
+thumb.setAttribute("aria-pressed",String(thumb===button));
+});
+});
+});
 resultsContainer.querySelectorAll(".details-button").forEach(button=>{
 button.addEventListener("click",()=>{
 openDetails(visibleItems[Number(button.dataset.listingIndex)]);
@@ -1032,7 +1068,8 @@ if(!item)return;
 
 const isProperty=isPropertyListing(item);
 const isTrade=item.recordType==="trade";
-const photo=getPhoto(item,isProperty)||getFallbackPhoto(item);
+const photos=getPhotos(item,isProperty);
+const photo=photos[0]||getFallbackPhoto(item);
 const fallback=escapeHTML(getFallbackPhoto(item));
 const whatsappLink=createWhatsAppLink(item);
 
@@ -1078,10 +1115,21 @@ const normalDetails=!isTrade?`
 <p class="modal-description">${escapeHTML(item.description||"No additional description provided.")}</p>
 `:"";
 
+const modalPhotoGallery=photos.length>1?`
+<div class="modal-photo-gallery">
+<img class="modal-main-image" id="modal-main-image" src="${escapeHTML(photo)}" alt="${escapeHTML(item.title||"Listing photo")}" onerror="this.onerror=null;this.src='${fallback}'">
+<div class="modal-photo-thumbs" aria-label="All listing photos">
+${photos.map((url,photoIndex)=>`
+<button class="modal-photo-thumb" type="button" data-photo-src="${escapeHTML(url)}" aria-label="Show photo ${photoIndex+1}" aria-pressed="${photoIndex===0}">
+<img src="${escapeHTML(url)}" alt="" loading="lazy">
+</button>`).join("")}
+</div>
+</div>`:`<img class="modal-main-image" src="${escapeHTML(photo)}" alt="${escapeHTML(item.title||"Listing photo")}" onerror="this.onerror=null;this.src='${fallback}'">`;
+
 modalContent.innerHTML=`
 <div class="modal-category">${escapeHTML(categoryLabel(listingCategory(item)))}</div>
 <h2 id="modal-title">${escapeHTML(item.title||"Untitled listing")}</h2>
-<img src="${escapeHTML(photo)}" alt="${escapeHTML(item.title||"Listing photo")}" onerror="this.onerror=null;this.src='${fallback}'">
+${modalPhotoGallery}
 ${isTrade?tradeDetails:normalDetails}
 ${contactSection}
 ${isTrade?"" : `
@@ -1102,6 +1150,16 @@ ${isTrade?"" : `
 <div id="inquiry-feedback" class="inquiry-feedback" role="status" aria-live="polite"></div>
 </form>
 `}`;
+
+modalContent.querySelectorAll(".modal-photo-thumb").forEach(button=>{
+button.addEventListener("click",()=>{
+const mainImage=$("modal-main-image");
+if(mainImage)mainImage.src=button.dataset.photoSrc;
+modalContent.querySelectorAll(".modal-photo-thumb").forEach(thumb=>{
+thumb.setAttribute("aria-pressed",String(thumb===button));
+});
+});
+});
 
 const inquiryForm=$("customer-inquiry-form");
 if(inquiryForm){
