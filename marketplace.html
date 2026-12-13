@@ -380,6 +380,7 @@ document.addEventListener("DOMContentLoaded",async function(){
 
 const SUPABASE_URL="https://djncwfwrjdvpcjwwzsui.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_4MqW4L4i0YSmEu5AsytG7A_LwK0RPGi";
+const MEDIA_STORAGE_BUCKET="property-photos";
 const TROVIA_WHATSAPP_NUMBER="254758871230";
 
 const $=id=>document.getElementById(id);
@@ -627,19 +628,9 @@ function resolvePhoto(path,isProperty,isTrade){
 if(!path)return "";
 if(/^https?:\/\//i.test(path))return path;
 
-const clean=String(path).replace(/^\/+/,"");
-let buckets;
-
-if(isTrade){
-buckets=["property-photos","marketplace-photos","Property-photos","Property Photos"];
-}else if(isProperty){
-buckets=["property-photos","Property-photos","Property Photos","marketplace-photos"];
-}else{
-buckets=["marketplace-photos","property-photos","Property-photos","Property Photos"];
-}
-
+const clean=String(path).replace(/^\/+/, "");
 const encodedPath=clean.split("/").map(encodeURIComponent).join("/");
-return `${SUPABASE_URL}/storage/v1/object/public/${encodeURIComponent(buckets[0])}/${encodedPath}`;
+return `${SUPABASE_URL}/storage/v1/object/public/${encodeURIComponent(MEDIA_STORAGE_BUCKET)}/${encodedPath}`;
 }
 
 function getPhoto(item,isProperty){
