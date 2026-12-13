@@ -505,12 +505,17 @@ const SUPABASE_URL = "https://djncwfwrjdvpcjwwzsui.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4MqW4L4i0YSmEu5AsytG7A_LwK0RPGi";
 const AUTH_REDIRECT_URL = "https://primespaces.github.io/prime-cribs/post.html";
 
-/* Correct Supabase Storage bucket ID */
-const STORAGE_BUCKET = "property-photos";
-
-const MAX_PHOTOS = 5;
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
-const ALLOWED_TYPES = ["image/jpeg","image/png","image/webp"];
+/* One canonical Supabase Storage bucket for every TROVIA listing type. */
+const TROVIA_MEDIA = Object.freeze({
+  bucket: "property-photos",
+  maxPhotos: 5,
+  maxFileSize: 5 * 1024 * 1024,
+  allowedTypes: Object.freeze(["image/jpeg","image/png","image/webp"])
+});
+const STORAGE_BUCKET = TROVIA_MEDIA.bucket;
+const MAX_PHOTOS = TROVIA_MEDIA.maxPhotos;
+const MAX_FILE_SIZE = TROVIA_MEDIA.maxFileSize;
+const ALLOWED_TYPES = TROVIA_MEDIA.allowedTypes;
 
 if(!window.supabase?.createClient){
   alert("Could not load Supabase. Check your internet connection and reload.");
