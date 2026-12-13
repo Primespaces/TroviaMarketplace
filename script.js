@@ -33,6 +33,7 @@ const SUPABASE_URL =
 const SUPABASE_ANON_KEY =
     'sb_publishable_4MqW4L4i0YSmEu5AsytG7A_LwK0RPGi';
 
+/* Canonical TROVIA public media bucket; keep aligned with post.html and marketplace.html. */
 const PROPERTY_STORAGE_BUCKET = 'property-photos';
 
 let supabaseClient = null;
