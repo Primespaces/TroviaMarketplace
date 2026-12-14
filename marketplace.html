@@ -89,6 +89,10 @@ nav a.nav-post:hover{background:var(--orange-dark);color:white}
 .clear-filters:hover{text-decoration:underline}
 .nearby-sort{border:1px solid #F8D8C8;background:var(--orange-light);color:var(--orange-dark);border-radius:9px;padding:11px 14px;font-size:12px;font-weight:800}
 .nearby-sort:disabled{opacity:.5;cursor:not-allowed}
+.save-listings-toggle{border:1px solid #F8D8C8;background:var(--orange-light);color:var(--orange-dark);border-radius:9px;padding:11px 14px;font-size:12px;font-weight:800}
+.save-listings-toggle[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.save-listing-button{border:1px solid var(--border);background:#fff;color:var(--charcoal);border-radius:8px;padding:8px 11px;font-size:11px;font-weight:800}
+.save-listing-button[aria-pressed="true"]{border-color:#F8D8C8;background:var(--orange-light);color:var(--orange-dark)}
 
 .market-listing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:20px}
 .listing-card{overflow:hidden;background:white;border:1px solid var(--border);border-radius:15px;transition:.22s ease}
@@ -345,6 +349,7 @@ nav a.nav-post{text-align:center}
 </select>
 
 <button class="nearby-sort" id="nearby-sort-btn" type="button" disabled>Sort nearest first</button>
+<button class="save-listings-toggle" id="saved-listings-toggle" type="button" aria-pressed="false">♡ Saved listings</button>
 <button class="clear-filters" id="clear-filters-btn" type="button">Clear filters</button>
 </div>
 
@@ -394,6 +399,37 @@ const SUPABASE_URL="https://djncwfwrjdvpcjwwzsui.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_4MqW4L4i0YSmEu5AsytG7A_LwK0RPGi";
 const MEDIA_STORAGE_BUCKET="property-photos";
 const TROVIA_WHATSAPP_NUMBER="254758871230";
+const TROVIA_FAVOURITES_KEY="trovia_favourites";
+let savedListingIds=new Set();
+let showSavedListings=false;
+try{
+const stored=JSON.parse(localStorage.getItem(TROVIA_FAVOURITES_KEY)||"[]");
+if(Array.isArray(stored))savedListingIds=new Set(stored.map(String));
+}catch(error){console.warn("TROVIA: Saved listings could not be loaded.",error);}
+
+function persistSavedListings(){
+try{localStorage.setItem(TROVIA_FAVOURITES_KEY,JSON.stringify([...savedListingIds]));return true;}
+catch(error){console.error("TROVIA: Saved listings could not be saved.",error);return false;}
+}
+
+function toggleSavedListing(listingId){
+const id=String(listingId||"");
+if(!id)return;
+if(savedListingIds.has(id))savedListingIds.delete(id);else savedListingIds.add(id);
+if(!persistSavedListings()){
+if(savedListingIds.has(id))savedListingIds.delete(id);else savedListingIds.add(id);
+window.alert("Your saved listings could not be stored on this device. Check your browser storage settings.");
+}
+updateSavedListingsToggle();
+renderListings();
+}
+
+function updateSavedListingsToggle(){
+const button=$("saved-listings-toggle");
+if(!button)return;
+button.setAttribute("aria-pressed",String(showSavedListings));
+button.textContent=showSavedListings?"♥ Showing saved":"♡ Saved listings";
+}
 
 const marketplaceSupabase=window.supabase?.createClient
 ?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
@@ -836,7 +872,8 @@ let items=allListingsForCategory();
 
 items=items.filter(item=>{
 const matchesSearch=!searchTerm||listingSearchText(item).includes(normalize(searchTerm));
-return matchesSearch&&locationMatches(item,locationFilter.value)&&subcategoryMatches(item,subcategoryFilter.value);
+const matchesSaved=!showSavedListings||savedListingIds.has(String(item.id||""));
+return matchesSearch&&matchesSaved&&locationMatches(item,locationFilter.value)&&subcategoryMatches(item,subcategoryFilter.value);
 });
 
 if(userCoords){
@@ -931,6 +968,7 @@ ${tradeDetails}
 `}
 </div>
 <div class="listing-footer">
+<button class="save-listing-button" type="button" data-save-listing-index="${index}" aria-pressed="${savedListingIds.has(String(item.id||""))}">${savedListingIds.has(String(item.id||""))?"♥ Saved":"♡ Save"}</button>
 <button class="details-button" type="button" data-listing-index="${index}">View details →</button>
 </div>
 </article>`;
@@ -947,6 +985,9 @@ gallery?.querySelectorAll(".listing-photo-thumb").forEach(thumb=>{
 thumb.setAttribute("aria-pressed",String(thumb===button));
 });
 });
+});
+resultsContainer.querySelectorAll(".save-listing-button").forEach(button=>{
+button.addEventListener("click",()=>toggleSavedListing(visibleItems[Number(button.dataset.saveListingIndex)]?.id));
 });
 resultsContainer.querySelectorAll(".details-button").forEach(button=>{
 button.addEventListener("click",()=>{
@@ -1320,6 +1361,13 @@ nearbySortButton.addEventListener("click",()=>{
 if(!userCoords)return;
 sortNearby=!sortNearby;
 nearbySortButton.textContent=sortNearby?"Nearest listings first ✓":"Sort nearest first";
+renderListings();
+});
+
+const savedListingsToggle=$("saved-listings-toggle");
+savedListingsToggle.addEventListener("click",()=>{
+showSavedListings=!showSavedListings;
+updateSavedListingsToggle();
 renderListings();
 });
 
