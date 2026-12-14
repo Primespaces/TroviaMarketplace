@@ -1,0 +1,605 @@
+
+-- ============================================================
+-- TROVIA LAUNCH COMPATIBILITY MIGRATION
+-- ============================================================
+-- Apply database.sql and the-plug-marketplace-v1.sql first.
+--
+-- This migration brings the existing property schema in line
+-- with the current posting forms and adds:
+--   1. Property listing compatibility
+--   2. Marketplace price type compatibility
+--   3. Property inquiry support
+--   4. Trade-In listings
+--   5. Admin/customer messaging
+--   6. In-site notifications
+--   7. Listing photo storage policies
+--
+-- IMPORTANT:
+-- This file documents the migration for the TROVIA project.
+-- The property inquiry compatibility changes have already
+-- been applied and verified in the live Supabase database.
+-- Do not rerun this entire migration on the live database
+-- without first checking the existing database structure.
+-- ============================================================
+
+BEGIN;
+
+-- ============================================================
+-- 1. PROPERTY FIELDS USED BY post.html AND script.js
+-- ============================================================
+
+ALTER TABLE public.properties
+    ADD COLUMN IF NOT EXISTS owner_id uuid
+        REFERENCES auth.users(id) ON DELETE CASCADE,
+    ADD COLUMN IF NOT EXISTS sale_price numeric(12,2),
+    ADD COLUMN IF NOT EXISTS photo_urls text[] NOT NULL DEFAULT '{}',
+    ADD COLUMN IF NOT EXISTS listing_type text NOT NULL DEFAULT 'rent',
+    ADD COLUMN IF NOT EXISTS property_category text NOT NULL DEFAULT 'residential';
+
+-- Copy existing landlord ownership into the current owner field.
+UPDATE public.properties
+SET owner_id = landlord_id
+WHERE owner_id IS NULL;
+
+ALTER TABLE public.properties
+    ALTER COLUMN owner_id SET NOT NULL,
+    ALTER COLUMN rent DROP NOT NULL,
+    ALTER COLUMN bedrooms DROP NOT NULL;
+
+ALTER TABLE public.properties
+    DROP CONSTRAINT IF EXISTS properties_rent_check;
+
+ALTER TABLE public.properties
+    DROP CONSTRAINT IF EXISTS properties_listing_type_check;
+
+ALTER TABLE public.properties
+    DROP CONSTRAINT IF EXISTS properties_valid_price_check;
+
+ALTER TABLE public.properties
+    ADD CONSTRAINT properties_listing_type_check
+        CHECK (listing_type IN ('rent', 'sale')),
+    ADD CONSTRAINT properties_valid_price_check
+        CHECK (
+            (
+                listing_type = 'rent'
+                AND rent > 0
+                AND sale_price IS NULL
+            )
+            OR
+            (
+                listing_type = 'sale'
+                AND sale_price > 0
+                AND rent IS NULL
+            )
+        );
+
+DROP POLICY IF EXISTS "Admins manage properties"
+ON public.properties;
+
+CREATE POLICY "Admins manage properties"
+ON public.properties
+FOR ALL TO authenticated
+USING (public.is_plug_admin())
+WITH CHECK (public.is_plug_admin());
+
+GRANT SELECT ON public.properties TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.properties TO authenticated;
+
+
+-- ============================================================
+-- 2. MARKETPLACE PRICE TYPES
+-- ============================================================
+
+ALTER TABLE public.marketplace_listings
+    DROP CONSTRAINT IF EXISTS marketplace_listings_price_type_check;
+
+ALTER TABLE public.marketplace_listings
+    ADD CONSTRAINT marketplace_listings_price_type_check
+        CHECK (
+            price_type IN (
+                'fixed',
+                'negotiable',
+                'contact',
+                'hourly',
+                'daily',
+                'monthly',
+                'budget',
+                'free'
+            )
+        );
+
+
+-- ============================================================
+-- 3. PROPERTY INQUIRY SUPPORT
+-- ============================================================
+
+-- Give property inquiries a real relation instead of losing
+-- their property listing ID.
+
+ALTER TABLE public.marketplace_inquiries
+    ADD COLUMN IF NOT EXISTS property_id uuid
+        REFERENCES public.properties(id) ON DELETE SET NULL;
+
+ALTER TABLE public.marketplace_inquiries
+    DROP CONSTRAINT IF EXISTS marketplace_inquiries_one_listing_check;
+
+ALTER TABLE public.marketplace_inquiries
+    ADD CONSTRAINT marketplace_inquiries_one_listing_check
+        CHECK (
+            listing_id IS NULL
+            OR property_id IS NULL
+        );
+
+
+-- ------------------------------------------------------------
+-- 3A. Anonymous customers submit inquiries
+-- ------------------------------------------------------------
+
+DROP POLICY IF EXISTS "Customers submit inquiries"
+ON public.marketplace_inquiries;
+
+DROP POLICY IF EXISTS "Anonymous customers submit inquiries"
+ON public.marketplace_inquiries;
+
+CREATE POLICY "Anonymous customers submit inquiries"
+ON public.marketplace_inquiries
+FOR INSERT TO anon
+WITH CHECK (
+    customer_id IS NULL
+    AND status = 'new'
+    AND (
+        (
+            listing_id IS NULL
+            AND property_id IS NULL
+        )
+        OR
+        (
+            listing_id IS NOT NULL
+            AND EXISTS (
+                SELECT 1
+                FROM public.marketplace_listings listing
+                WHERE listing.id = marketplace_inquiries.listing_id
+                  AND listing.status = 'approved'
+            )
+        )
+        OR
+        (
+            property_id IS NOT NULL
+            AND EXISTS (
+                SELECT 1
+                FROM public.properties property
+                WHERE property.id = marketplace_inquiries.property_id
+                  AND property.is_approved = true
+            )
+        )
+    )
+);
+
+
+-- ------------------------------------------------------------
+-- 3B. Authenticated customers submit inquiries
+-- ------------------------------------------------------------
+
+DROP POLICY IF EXISTS "Authenticated customers submit inquiries"
+ON public.marketplace_inquiries;
+
+CREATE POLICY "Authenticated customers submit inquiries"
+ON public.marketplace_inquiries
+FOR INSERT TO authenticated
+WITH CHECK (
+    customer_id = (SELECT auth.uid())
+    AND status = 'new'
+    AND (
+        (
+            listing_id IS NULL
+            AND property_id IS NULL
+        )
+        OR
+        (
+            listing_id IS NOT NULL
+            AND EXISTS (
+                SELECT 1
+                FROM public.marketplace_listings listing
+                WHERE listing.id = marketplace_inquiries.listing_id
+                  AND listing.status = 'approved'
+            )
+        )
+        OR
+        (
+            property_id IS NOT NULL
+            AND EXISTS (
+                SELECT 1
+                FROM public.properties property
+                WHERE property.id = marketplace_inquiries.property_id
+                  AND property.is_approved = true
+            )
+        )
+    )
+);
+
+GRANT INSERT (
+    listing_id,
+    property_id,
+    customer_id,
+    customer_name,
+    customer_phone,
+    message,
+    status
+)
+ON public.marketplace_inquiries TO anon, authenticated;
+
+
+-- ============================================================
+-- 4. TRADE-IN LISTINGS
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS public.trade_listings (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    owner_id uuid NOT NULL
+        REFERENCES auth.users(id) ON DELETE CASCADE,
+
+    title text NOT NULL,
+    description text NOT NULL,
+
+    category text NOT NULL CHECK (
+        category IN (
+            'electronics',
+            'furniture',
+            'vehicles',
+            'appliances',
+            'household',
+            'equipment',
+            'other'
+        )
+    ),
+
+    item_condition text NOT NULL CHECK (
+        item_condition IN (
+            'new',
+            'like_new',
+            'good',
+            'fair',
+            'for_parts'
+        )
+    ),
+
+    location text NOT NULL,
+    latitude double precision,
+    longitude double precision,
+
+    photo_urls text[] NOT NULL DEFAULT '{}',
+
+    desired_exchange text NOT NULL,
+
+    owner_estimated_value numeric(12,2)
+        CHECK (
+            owner_estimated_value IS NULL
+            OR owner_estimated_value >= 0
+        ),
+
+    valuation_note text,
+
+    currency text NOT NULL DEFAULT 'KES'
+        CHECK (currency = 'KES'),
+
+    status text NOT NULL DEFAULT 'pending' CHECK (
+        status IN (
+            'pending',
+            'approved',
+            'rejected',
+            'suspended',
+            'reserved',
+            'traded',
+            'paused',
+            'withdrawn'
+        )
+    ),
+
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.trade_listings
+    ENABLE ROW LEVEL SECURITY;
+
+
+-- Public can view approved listings.
+-- Owners can view their own listings.
+-- Administrators can manage listings.
+
+DROP POLICY IF EXISTS "Public view approved Trade-In listings"
+ON public.trade_listings;
+
+CREATE POLICY "Public view approved Trade-In listings"
+ON public.trade_listings
+FOR SELECT TO anon, authenticated
+USING (
+    status = 'approved'
+    OR owner_id = (SELECT auth.uid())
+    OR public.is_plug_admin()
+);
+
+
+-- Owners submit new listings as pending.
+
+DROP POLICY IF EXISTS "Owners submit Trade-In listings"
+ON public.trade_listings;
+
+CREATE POLICY "Owners submit Trade-In listings"
+ON public.trade_listings
+FOR INSERT TO authenticated
+WITH CHECK (
+    owner_id = (SELECT auth.uid())
+    AND status = 'pending'
+);
+
+
+-- Owners can update their pending listings.
+
+DROP POLICY IF EXISTS "Owners update pending Trade-In listings"
+ON public.trade_listings;
+
+CREATE POLICY "Owners update pending Trade-In listings"
+ON public.trade_listings
+FOR UPDATE TO authenticated
+USING (
+    owner_id = (SELECT auth.uid())
+    AND status = 'pending'
+)
+WITH CHECK (
+    owner_id = (SELECT auth.uid())
+    AND status = 'pending'
+);
+
+
+-- Owners can delete their pending listings.
+
+DROP POLICY IF EXISTS "Owners delete pending Trade-In listings"
+ON public.trade_listings;
+
+CREATE POLICY "Owners delete pending Trade-In listings"
+ON public.trade_listings
+FOR DELETE TO authenticated
+USING (
+    owner_id = (SELECT auth.uid())
+    AND status = 'pending'
+);
+
+
+-- Administrators manage Trade-In listings.
+
+DROP POLICY IF EXISTS "Admins manage Trade-In listings"
+ON public.trade_listings;
+
+CREATE POLICY "Admins manage Trade-In listings"
+ON public.trade_listings
+FOR ALL TO authenticated
+USING (public.is_plug_admin())
+WITH CHECK (public.is_plug_admin());
+
+
+GRANT SELECT ON public.trade_listings TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.trade_listings TO authenticated;
+
+
+-- ============================================================
+-- 5. ADMIN/CUSTOMER MESSAGE HISTORY
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS public.marketplace_messages (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    inquiry_id uuid NOT NULL
+        REFERENCES public.marketplace_inquiries(id)
+        ON DELETE CASCADE,
+
+    sender_id uuid NOT NULL
+        REFERENCES auth.users(id)
+        ON DELETE CASCADE,
+
+    sender_type text NOT NULL
+        CHECK (sender_type IN ('admin', 'customer')),
+
+    message text NOT NULL
+        CHECK (length(trim(message)) > 0),
+
+    is_read boolean NOT NULL DEFAULT false,
+
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.marketplace_messages
+    ENABLE ROW LEVEL SECURITY;
+
+
+-- Administrators and customers involved in an inquiry
+-- can read its messages.
+
+DROP POLICY IF EXISTS "Admins and inquiry customers read messages"
+ON public.marketplace_messages;
+
+CREATE POLICY "Admins and inquiry customers read messages"
+ON public.marketplace_messages
+FOR SELECT TO authenticated
+USING (
+    public.is_plug_admin()
+    OR EXISTS (
+        SELECT 1
+        FROM public.marketplace_inquiries inquiry
+        WHERE inquiry.id = marketplace_messages.inquiry_id
+          AND inquiry.customer_id = (SELECT auth.uid())
+    )
+);
+
+
+-- Administrators and the relevant customer can send messages.
+
+DROP POLICY IF EXISTS "Admins and inquiry customers send messages"
+ON public.marketplace_messages;
+
+CREATE POLICY "Admins and inquiry customers send messages"
+ON public.marketplace_messages
+FOR INSERT TO authenticated
+WITH CHECK (
+    sender_id = (SELECT auth.uid())
+    AND (
+        (
+            sender_type = 'admin'
+            AND public.is_plug_admin()
+        )
+        OR
+        (
+            sender_type = 'customer'
+            AND EXISTS (
+                SELECT 1
+                FROM public.marketplace_inquiries inquiry
+                WHERE inquiry.id = marketplace_messages.inquiry_id
+                  AND inquiry.customer_id = (SELECT auth.uid())
+            )
+        )
+    )
+);
+
+GRANT SELECT, INSERT
+ON public.marketplace_messages TO authenticated;
+
+
+-- ============================================================
+-- 6. IN-SITE NOTIFICATIONS
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS public.marketplace_notifications (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    user_id uuid NOT NULL
+        REFERENCES auth.users(id)
+        ON DELETE CASCADE,
+
+    notification_type text NOT NULL,
+    title text NOT NULL,
+    body text NOT NULL,
+    link text,
+
+    is_read boolean NOT NULL DEFAULT false,
+
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.marketplace_notifications
+    ENABLE ROW LEVEL SECURITY;
+
+
+-- Users can read their own notifications.
+
+DROP POLICY IF EXISTS "Users read own notifications"
+ON public.marketplace_notifications;
+
+CREATE POLICY "Users read own notifications"
+ON public.marketplace_notifications
+FOR SELECT TO authenticated
+USING (
+    user_id = (SELECT auth.uid())
+);
+
+
+-- Administrators can send notifications.
+
+DROP POLICY IF EXISTS "Admins send notifications"
+ON public.marketplace_notifications;
+
+CREATE POLICY "Admins send notifications"
+ON public.marketplace_notifications
+FOR INSERT TO authenticated
+WITH CHECK (
+    public.is_plug_admin()
+);
+
+
+-- Users can update their own notifications.
+
+DROP POLICY IF EXISTS "Users update own notifications"
+ON public.marketplace_notifications;
+
+CREATE POLICY "Users update own notifications"
+ON public.marketplace_notifications
+FOR UPDATE TO authenticated
+USING (
+    user_id = (SELECT auth.uid())
+)
+WITH CHECK (
+    user_id = (SELECT auth.uid())
+);
+
+
+GRANT SELECT, UPDATE
+ON public.marketplace_notifications TO authenticated;
+
+GRANT INSERT
+ON public.marketplace_notifications TO authenticated;
+
+
+-- ============================================================
+-- 7. TROVIA LISTING PHOTO STORAGE
+-- ============================================================
+
+-- Public read access allows listing photos to display.
+-- Uploads and deletions are restricted to the owner's
+-- UUID-prefixed storage folder.
+
+INSERT INTO storage.buckets (id, name, public)
+VALUES (
+    'property-photos',
+    'property-photos',
+    true
+)
+ON CONFLICT (id)
+DO UPDATE SET public = true;
+
+
+-- Public photo viewing.
+
+DROP POLICY IF EXISTS "Public can view TROVIA listing photos"
+ON storage.objects;
+
+CREATE POLICY "Public can view TROVIA listing photos"
+ON storage.objects
+FOR SELECT TO anon, authenticated
+USING (
+    bucket_id = 'property-photos'
+);
+
+
+-- Owners can upload photos into their own folder.
+
+DROP POLICY IF EXISTS "Owners upload TROVIA listing photos"
+ON storage.objects;
+
+CREATE POLICY "Owners upload TROVIA listing photos"
+ON storage.objects
+FOR INSERT TO authenticated
+WITH CHECK (
+    bucket_id = 'property-photos'
+    AND (storage.foldername(name))[1] = (SELECT auth.uid())::text
+);
+
+
+-- Owners can remove photos from their own folder.
+
+DROP POLICY IF EXISTS "Owners remove TROVIA listing photos"
+ON storage.objects;
+
+CREATE POLICY "Owners remove TROVIA listing photos"
+ON storage.objects
+FOR DELETE TO authenticated
+USING (
+    bucket_id = 'property-photos'
+    AND (storage.foldername(name))[1] = (SELECT auth.uid())::text
+);
+
+
+-- ============================================================
+-- END OF TROVIA LAUNCH COMPATIBILITY MIGRATION
+-- ============================================================
+
+COMMIT;
