@@ -15,6 +15,9 @@
 <!-- TROVIA SHARED TUTORIAL STYLES -->
 <link rel="stylesheet" href="tutorial.css">
 
+<!-- TROVIA CHRISTMAS THEME -->
+<link rel="stylesheet" href="christmas.css?v=2">
+
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -176,6 +179,57 @@ footer{padding:35px 0 23px;background:#292B29;color:#DADDD5;text-align:center;fo
 .inquiry-feedback{display:none;margin-top:12px;padding:12px;border-radius:9px;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .inquiry-feedback.success{display:block;color:#176E41;background:#EAF7EF;border:1px solid #CDEBD7}
 .inquiry-feedback.error{display:block;color:#A52A20;background:#FFF0EE;border:1px solid #F4D1CC}
+
+/* =========================================================
+   EXPLORE PAGE CHRISTMAS ENHANCEMENTS
+   ========================================================= */
+
+.market-category{
+position:relative;
+}
+
+.market-category::after{
+position:absolute;
+top:12px;
+left:13px;
+z-index:3;
+content:"✦";
+color:#FFE8AE;
+font-size:19px;
+text-shadow:0 0 10px rgba(255,220,150,.8);
+pointer-events:none;
+}
+
+.market-category:hover{
+border-color:#E5B85C;
+box-shadow:0 12px 30px rgba(169,54,50,.15);
+}
+
+.market-category.active{
+border-color:#A93632;
+}
+
+.results-section{
+position:relative;
+}
+
+.join-section{
+position:relative;
+overflow:hidden;
+}
+
+.join-section::before{
+content:"✦  ❄  ✦";
+display:block;
+margin-bottom:12px;
+color:#A93632;
+font-size:22px;
+letter-spacing:9px;
+}
+
+.join-button{
+box-shadow:0 5px 15px rgba(169,54,50,.15);
+}
 
 @media(max-width:850px){
 .category-grid{grid-template-columns:repeat(3,1fr)}
@@ -1296,6 +1350,9 @@ await loadListings();
 
 <!-- TROVIA SHARED TUTORIAL SCRIPT -->
 <script src="tutorial.js"></script>
+
+<!-- TROVIA CHRISTMAS THEME -->
+<script src="christmas.js?v=2"></script>
 
 </body>
 </html>
