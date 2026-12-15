@@ -1,0 +1,163 @@
+
+/* =========================================================
+   TROVIA CHRISTMAS THEME
+   Separate seasonal styling — safe to disable or remove.
+   ========================================================= */
+
+:root {
+  --christmas-red: #A93632;
+  --christmas-red-dark: #842722;
+  --christmas-gold: #D9A84E;
+  --christmas-green: #285B45;
+  --christmas-cream: #FFF8EF;
+}
+
+/* Seasonal announcement banner */
+
+.trovia-christmas-banner {
+  position: relative;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 18px;
+  background: linear-gradient(100deg, #8F2928, #B43D35 55%, #8F2928);
+  color: #fff;
+  text-align: center;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.trovia-christmas-banner .christmas-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trovia-christmas-banner .christmas-star {
+  color: #FFD98C;
+  font-size: 15px;
+}
+
+.trovia-christmas-banner a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 30px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  transition: background .2s, color .2s;
+}
+
+.trovia-christmas-banner a:hover {
+  background: #fff;
+  color: var(--christmas-red-dark);
+}
+
+/* Festive hero decoration */
+
+.hero {
+  position: relative;
+}
+
+.trovia-christmas-hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 19px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 221, 164, .5);
+  border-radius: 30px;
+  background: rgba(90, 35, 29, .45);
+  color: #FFE5B6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  backdrop-filter: blur(8px);
+}
+
+/* Subtle festive accent on category cards */
+
+.category-card {
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+
+.category-card:hover {
+  outline-color: rgba(217, 168, 78, .55);
+}
+
+/* Snowfall layer */
+
+.trovia-snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.trovia-snowflake {
+  position: absolute;
+  top: -25px;
+  left: var(--snow-left);
+  color: rgba(255,255,255,.82);
+  font-size: var(--snow-size);
+  line-height: 1;
+  opacity: var(--snow-opacity);
+  text-shadow: 0 1px 5px rgba(60,40,30,.22);
+  animation: trovia-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+  will-change: transform;
+}
+
+@keyframes trovia-snow-fall {
+  0% {
+    transform: translate3d(0, -25px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(24px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-12px, 105vh, 0) rotate(360deg);
+  }
+}
+
+/* Accessibility and smaller screens */
+
+@media (max-width: 600px) {
+  .trovia-christmas-banner {
+    gap: 7px;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .trovia-christmas-banner .christmas-message {
+    gap: 5px;
+  }
+
+  .trovia-christmas-banner a {
+    padding: 5px 10px;
+  }
+
+  .trovia-christmas-hero-label {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trovia-snow-layer {
+    display: none !important;
+  }
+
+  .trovia-christmas-banner a {
+    transition: none;
+  }
+}
