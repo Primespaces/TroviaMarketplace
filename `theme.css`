@@ -1,0 +1,548 @@
+
+/* =========================================================
+   TROVIA — SHARED THEME SYSTEM
+   Version: 1.0
+   Supports: Light Mode and Dark Mode
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. SHARED LIGHT MODE VARIABLES
+   Light mode remains the default.
+   --------------------------------------------------------- */
+
+:root {
+    color-scheme: light;
+
+    /* Brand colours */
+    --theme-orange: #F36B35;
+    --theme-orange-dark: #E45726;
+    --theme-orange-light: #FFF0E8;
+    --theme-amber: #FFB16F;
+
+    /* Main backgrounds */
+    --theme-page: #FFFFFF;
+    --theme-surface: #FFFFFF;
+    --theme-surface-soft: #FAF8F5;
+    --theme-surface-warm: #FFF6F0;
+    --theme-surface-hover: #FFF0E8;
+
+    /* Text */
+    --theme-heading: #292B29;
+    --theme-text: #62615E;
+    --theme-muted: #85817D;
+    --theme-placeholder: #A29D98;
+
+    /* Borders */
+    --theme-border: #ECE8E3;
+    --theme-border-strong: #DDD7D0;
+
+    /* Effects */
+    --theme-shadow: 0 10px 30px rgba(41, 43, 41, 0.07);
+    --theme-shadow-hover: 0 16px 40px rgba(41, 43, 41, 0.12);
+
+    /* Status colours */
+    --theme-success: #278653;
+    --theme-success-bg: #EAF6EE;
+    --theme-warning: #B98235;
+    --theme-warning-bg: #FFF5E5;
+    --theme-danger: #C84B43;
+    --theme-danger-bg: #FCEDEC;
+    --theme-info: #3478B8;
+    --theme-info-bg: #EAF3FC;
+
+    /* Compatibility variables */
+    --white: var(--theme-surface);
+    --background: var(--theme-page);
+    --surface: var(--theme-surface-soft);
+    --surface-two: var(--theme-surface-warm);
+    --orange: var(--theme-orange);
+    --orange-dark: var(--theme-orange-dark);
+    --orange-light: var(--theme-orange-light);
+    --orange-soft: var(--theme-orange-light);
+    --amber: var(--theme-amber);
+    --ink: var(--theme-heading);
+    --black: var(--theme-heading);
+    --charcoal: var(--theme-heading);
+    --dark: var(--theme-heading);
+    --text: var(--theme-text);
+    --muted: var(--theme-muted);
+    --light-text: var(--theme-placeholder);
+    --border: var(--theme-border);
+    --border-dark: var(--theme-border-strong);
+    --line: var(--theme-border);
+    --ivory: var(--theme-surface-soft);
+    --peach: var(--theme-surface-warm);
+    --shadow: var(--theme-shadow);
+    --shadow-hover: var(--theme-shadow-hover);
+}
+
+/* ---------------------------------------------------------
+   2. DARK MODE VARIABLES
+   Activated when the HTML element has data-theme="dark".
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Brand colours remain orange */
+    --theme-orange: #FF824F;
+    --theme-orange-dark: #FF9A70;
+    --theme-orange-light: #39251E;
+    --theme-amber: #FFC078;
+
+    /* Main backgrounds */
+    --theme-page: #151719;
+    --theme-surface: #202326;
+    --theme-surface-soft: #25292C;
+    --theme-surface-warm: #2B2927;
+    --theme-surface-hover: #34302D;
+
+    /* Text */
+    --theme-heading: #F5F3F0;
+    --theme-text: #D0CECA;
+    --theme-muted: #A5A39F;
+    --theme-placeholder: #858582;
+
+    /* Borders */
+    --theme-border: #383C3F;
+    --theme-border-strong: #4A4F52;
+
+    /* Effects */
+    --theme-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    --theme-shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.32);
+
+    /* Status colours */
+    --theme-success: #65C58A;
+    --theme-success-bg: #20392B;
+    --theme-warning: #F0BD69;
+    --theme-warning-bg: #3C3221;
+    --theme-danger: #F17D76;
+    --theme-danger-bg: #402523;
+    --theme-info: #78B8EE;
+    --theme-info-bg: #203448;
+
+    /* Compatibility variables */
+    --white: var(--theme-surface);
+    --background: var(--theme-page);
+    --surface: var(--theme-surface-soft);
+    --surface-two: var(--theme-surface-warm);
+    --orange: var(--theme-orange);
+    --orange-dark: var(--theme-orange-dark);
+    --orange-light: var(--theme-orange-light);
+    --orange-soft: var(--theme-orange-light);
+    --amber: var(--theme-amber);
+    --ink: var(--theme-heading);
+    --black: var(--theme-heading);
+    --charcoal: var(--theme-heading);
+    --dark: var(--theme-heading);
+    --text: var(--theme-text);
+    --muted: var(--theme-muted);
+    --light-text: var(--theme-placeholder);
+    --border: var(--theme-border);
+    --border-dark: var(--theme-border-strong);
+    --line: var(--theme-border);
+    --ivory: var(--theme-surface-soft);
+    --peach: var(--theme-surface-warm);
+    --shadow: var(--theme-shadow);
+    --shadow-hover: var(--theme-shadow-hover);
+}
+
+/* ---------------------------------------------------------
+   3. GLOBAL THEME TRANSITIONS
+   --------------------------------------------------------- */
+
+html {
+    background: var(--theme-page);
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--theme-page);
+    color: var(--theme-text);
+}
+
+body,
+button,
+input,
+textarea,
+select {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* ---------------------------------------------------------
+   4. GENERAL TEXT
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] body {
+    background-color: var(--theme-page);
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] b {
+    color: var(--theme-heading);
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] label,
+html[data-theme="dark"] li {
+    color: inherit;
+}
+
+html[data-theme="dark"] a {
+    color: var(--theme-orange);
+}
+
+/* ---------------------------------------------------------
+   5. FORMS AND INPUTS
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+    background-color: var(--theme-surface);
+    color: var(--theme-heading);
+    border-color: var(--theme-border-strong);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: var(--theme-placeholder);
+    opacity: 1;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus {
+    border-color: var(--theme-orange);
+    outline-color: var(--theme-orange);
+}
+
+html[data-theme="dark"] input[type="file"] {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] input[type="file"]::file-selector-button {
+    background: var(--theme-surface-warm);
+    color: var(--theme-heading);
+    border: 1px solid var(--theme-border);
+}
+
+/* ---------------------------------------------------------
+   6. COMMON SURFACES AND CARDS
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .property-card,
+html[data-theme="dark"] .listing-card,
+html[data-theme="dark"] .category-card,
+html[data-theme="dark"] .feature-card,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .chart-card,
+html[data-theme="dark"] .panel-card,
+html[data-theme="dark"] .table-card,
+html[data-theme="dark"] .login-card,
+html[data-theme="dark"] .tc-window,
+html[data-theme="dark"] .tc-inquiry {
+    background-color: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+/* ---------------------------------------------------------
+   7. COMMON HEADERS AND NAVIGATION
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] header,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .main-header,
+html[data-theme="dark"] .navbar {
+    background-color: var(--theme-surface);
+    color: var(--theme-heading);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .sidebar {
+    background-color: #1B1E20;
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .nav-btn {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] .nav-btn:hover,
+html[data-theme="dark"] .nav-btn.active {
+    background-color: var(--theme-surface-hover);
+    color: var(--theme-orange);
+}
+
+/* ---------------------------------------------------------
+   8. ADMIN DASHBOARD
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] .main-content,
+html[data-theme="dark"] .admin-section,
+html[data-theme="dark"] #dashboard {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] .welcome-panel {
+    background: linear-gradient(120deg, #39251E, #292421);
+    color: var(--theme-heading);
+}
+
+html[data-theme="dark"] .welcome-panel h2,
+html[data-theme="dark"] .welcome-panel p {
+    color: var(--theme-heading);
+}
+
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .table-heading h3,
+html[data-theme="dark"] .chart-heading h3,
+html[data-theme="dark"] .panel-heading h3 {
+    color: var(--theme-heading);
+}
+
+html[data-theme="dark"] .stat-label,
+html[data-theme="dark"] .stat-foot,
+html[data-theme="dark"] .stat-category,
+html[data-theme="dark"] .chart-heading p,
+html[data-theme="dark"] .panel-heading p,
+html[data-theme="dark"] .table-heading p {
+    color: var(--theme-muted);
+}
+
+html[data-theme="dark"] table {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] th {
+    background: var(--theme-surface-soft);
+    color: var(--theme-heading);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] td {
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] tr:hover td {
+    background: var(--theme-surface-soft);
+}
+
+html[data-theme="dark"] .empty-text,
+html[data-theme="dark"] .table-message {
+    color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .login-container {
+    background: var(--theme-page);
+}
+
+html[data-theme="dark"] .login-card label {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] .admin-footer {
+    color: var(--theme-muted);
+    border-color: var(--theme-border);
+}
+
+/* ---------------------------------------------------------
+   9. ADMIN COMMUNICATION CENTRE
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] .tc-window {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] .tc-header {
+    background: var(--theme-surface-warm);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .tc-header h2,
+html[data-theme="dark"] .tc-main-header,
+html[data-theme="dark"] .tc-customer strong {
+    color: var(--theme-heading);
+}
+
+html[data-theme="dark"] .tc-header p,
+html[data-theme="dark"] .tc-customer small {
+    color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .tc-sidebar,
+html[data-theme="dark"] .tc-main-header,
+html[data-theme="dark"] .tc-compose,
+html[data-theme="dark"] .tc-notify {
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .tc-customer {
+    border-color: var(--theme-border);
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] .tc-customer:hover,
+html[data-theme="dark"] .tc-customer.active {
+    background: var(--theme-surface-hover);
+}
+
+html[data-theme="dark"] .tc-inquiry {
+    background: var(--theme-surface-soft);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .tc-inquiry p {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] .tc-message {
+    background: #353A3E;
+    color: #F3F1ED;
+}
+
+html[data-theme="dark"] .tc-message.admin {
+    background: #493026;
+    color: #FFE5D8;
+}
+
+html[data-theme="dark"] .tc-message small {
+    color: #B8B5B0;
+}
+
+html[data-theme="dark"] .tc-search,
+html[data-theme="dark"] .tc-compose textarea,
+html[data-theme="dark"] .tc-notify input {
+    background: var(--theme-page);
+    color: var(--theme-heading);
+    border-color: var(--theme-border-strong);
+}
+
+html[data-theme="dark"] .tc-empty {
+    color: var(--theme-muted);
+}
+
+/* ---------------------------------------------------------
+   10. BUTTONS
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] button {
+    color: inherit;
+}
+
+html[data-theme="dark"] .text-btn,
+html[data-theme="dark"] .tc-close {
+    color: var(--theme-orange);
+}
+
+html[data-theme="dark"] .refresh-btn {
+    background: var(--theme-surface);
+    color: var(--theme-orange);
+    border-color: var(--theme-border);
+}
+
+/* ---------------------------------------------------------
+   11. MODALS AND OVERLAYS
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .modal-box,
+html[data-theme="dark"] .inquiry-modal,
+html[data-theme="dark"] .tc-window {
+    background-color: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .modal-header,
+html[data-theme="dark"] .modal-footer {
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .sidebar-overlay {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+/* ---------------------------------------------------------
+   12. ADMIN STATUS COLOURS
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] .status-approved,
+html[data-theme="dark"] .status-active,
+html[data-theme="dark"] .status-completed {
+    background: var(--theme-success-bg);
+    color: var(--theme-success);
+}
+
+html[data-theme="dark"] .status-pending,
+html[data-theme="dark"] .status-review {
+    background: var(--theme-warning-bg);
+    color: var(--theme-warning);
+}
+
+html[data-theme="dark"] .status-rejected,
+html[data-theme="dark"] .status-suspended,
+html[data-theme="dark"] .status-reported {
+    background: var(--theme-danger-bg);
+    color: var(--theme-danger);
+}
+
+/* ---------------------------------------------------------
+   13. SCROLLBARS
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] * {
+    scrollbar-color: #555B60 var(--theme-page);
+}
+
+html[data-theme="dark"] *::-webkit-scrollbar-track {
+    background: var(--theme-page);
+}
+
+html[data-theme="dark"] *::-webkit-scrollbar-thumb {
+    background: #555B60;
+    border-radius: 10px;
+}
+
+/* ---------------------------------------------------------
+   14. SELECTION
+   --------------------------------------------------------- */
+
+html[data-theme="dark"] ::selection {
+    background: #75402D;
+    color: #FFFFFF;
+}
+
+/* ---------------------------------------------------------
+   15. ACCESSIBILITY
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
