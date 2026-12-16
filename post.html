@@ -8,6 +8,9 @@
 <meta name="description" content="Post properties, products, services, hire listings, tasks and Trade-In items on TROVIA.">
 <meta name="theme-color" content="#FF7139">
 
+<!-- Apply the saved theme early to prevent a flash of the wrong theme. -->
+<script src="theme.js"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,6 +44,19 @@ header{
 .header-links a:hover{color:var(--orange-dark)}
 .header-links .header-cta{background:var(--orange);color:white;padding:10px 16px;border-radius:9px}
 .header-links .header-cta:hover{background:var(--orange-dark);color:white}
+
+/* Shared theme toggle */
+.theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;min-width:40px;padding:0;
+  border:1px solid var(--border);border-radius:50%;
+  background:var(--white);color:var(--ink);
+  font-size:20px;line-height:1;cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.theme-toggle:hover{border-color:var(--orange);transform:translateY(-1px)}
+.theme-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+
 .container{width:min(92%,1050px);margin:32px auto}
 .hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#fff 0%,#FFF5ED 100%);border:1px solid var(--border);border-radius:22px;padding:42px;margin-bottom:24px}
 .hero:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,113,57,.12);right:-75px;top:-100px}
@@ -122,9 +138,11 @@ input[type=file]{padding:11px;background:#FAFAF7}
 .trade-value-note{font-size:12px;color:var(--muted);margin-top:6px}
 footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);background:var(--white);margin-top:35px}
 footer strong{color:var(--orange);font-family:Manrope,sans-serif;font-size:19px;letter-spacing:-.7px}
+
 @media(max-width:650px){
   header{padding:12px 4%}.logo{font-size:23px}.header-links{gap:11px}
   .header-links a{font-size:11px}.header-links .header-cta{padding:8px 10px}
+  .theme-toggle{width:36px;height:36px;min-width:36px;font-size:18px}
   .container{width:94%;margin:19px auto}.panel{padding:19px}
   .hero{padding:28px 21px;border-radius:17px}.hero h1{font-size:31px}
   .hero-points{gap:10px 15px}.form-grid{grid-template-columns:1fr;gap:0}
@@ -136,7 +154,154 @@ footer strong{color:var(--orange);font-family:Manrope,sans-serif;font-size:19px;
 }
 @media(max-width:380px){.header-links{gap:8px}.header-links a{font-size:10px}.hero h1{font-size:27px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* =========================================================
+   TROVIA POST PAGE — DARK MODE
+   These overrides are deliberately scoped to dark mode so
+   the existing light appearance remains unchanged.
+   ========================================================= */
+html[data-theme="dark"] body{
+  background:#151719;
+  color:#F1F1EE;
+}
+html[data-theme="dark"] header{
+  background:rgba(25,28,30,.97);
+  border-color:#34383A;
+}
+html[data-theme="dark"] .logo,
+html[data-theme="dark"] .header-links a{
+  color:#F1F1EE;
+}
+html[data-theme="dark"] .header-links .header-cta{
+  background:var(--orange);
+  color:#fff;
+}
+html[data-theme="dark"] .theme-toggle{
+  background:#25292B;
+  color:#F5F3EF;
+  border-color:#44494B;
+}
+html[data-theme="dark"] .hero{
+  background:linear-gradient(125deg,#222629 0%,#302720 100%);
+  border-color:#3A3D3D;
+}
+html[data-theme="dark"] .hero-point{color:#D4D2CC}
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .listing{
+  background:#202426;
+  border-color:#393E40;
+  color:#F1F1EE;
+}
+html[data-theme="dark"] .tabs{background:#292E30}
+html[data-theme="dark"] .tab{color:#B9B9B2}
+html[data-theme="dark"] .tab.active{
+  background:#353A3C;
+  color:#FF986F;
+  border-color:#4A4F50;
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea{
+  background:#191D1F;
+  color:#F1F1EE;
+  border-color:#454B4D;
+  color-scheme:dark;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#929793}
+html[data-theme="dark"] input[type=file]{background:#252A2C}
+html[data-theme="dark"] input[type=file]::file-selector-button{
+  background:#383E40;
+  color:#F1F1EE;
+  border:1px solid #555C5E;
+  border-radius:6px;
+  padding:7px 10px;
+  margin-right:10px;
+  cursor:pointer;
+}
+html[data-theme="dark"] .password-toggle{color:#C3C5C1}
+html[data-theme="dark"] .logout{
+  background:#292E30;
+  color:#FF986F;
+  border-color:#484E50;
+}
+html[data-theme="dark"] .logout:hover{background:#38302B}
+html[data-theme="dark"] .hero-label,
+html[data-theme="dark"] .type-tag,
+html[data-theme="dark"] .message.info,
+html[data-theme="dark"] .provider-form-note,
+html[data-theme="dark"] .section-note{
+  background:#3B2B24;
+  color:#FFAB88;
+  border-color:#654333;
+}
+html[data-theme="dark"] .trade-intro{
+  background:linear-gradient(120deg,#302720,#352B25);
+  border-color:#654333;
+}
+html[data-theme="dark"] .trade-intro strong{color:#FFAB88}
+html[data-theme="dark"] .empty{
+  background:#191D1F;
+  color:#B8BBB6;
+  border-color:#454B4D;
+}
+html[data-theme="dark"] .provider-status-card{
+  background:#252A2C;
+  border-color:#414749;
+}
+html[data-theme="dark"] .provider-status-card.approved-card{
+  background:#203128;
+  border-color:#365B43;
+}
+html[data-theme="dark"] .provider-status-card.rejected-card{
+  background:#382625;
+  border-color:#68403D;
+}
+html[data-theme="dark"] .status{
+  background:#493B25;
+  color:#F1CC83;
+}
+html[data-theme="dark"] .status.approved{
+  background:#24402F;
+  color:#A6D9B2;
+}
+html[data-theme="dark"] .status.rejected{
+  background:#482A29;
+  color:#F0AAA5;
+}
+html[data-theme="dark"] .status.neutral{
+  background:#383E40;
+  color:#D0D2CE;
+}
+html[data-theme="dark"] .message.success{
+  background:#20382B;
+  color:#A9DDB7;
+}
+html[data-theme="dark"] .message.error{
+  background:#402725;
+  color:#F2AAA4;
+}
+html[data-theme="dark"] footer{
+  background:#191D1F;
+  border-color:#393E40;
+}
+html[data-theme="dark"] .stat:after{background:rgba(255,113,57,.12)}
+html[data-theme="dark"] .photo-preview img{
+  background:#252A2C;
+  border-color:#454B4D;
+}
+html[data-theme="dark"] .primary{
+  color:#fff;
+}
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] button:focus-visible{
+  outline-color:#FF986F;
+}
 </style>
+
+<!-- Shared TROVIA theme styles load after the page's original styles. -->
+<link rel="stylesheet" href="theme.css">
 </head>
 
 <body>
@@ -145,6 +310,15 @@ footer strong{color:var(--orange);font-family:Manrope,sans-serif;font-size:19px;
   <nav class="header-links">
     <a href="marketplace.html">Explore Marketplace</a>
     <a href="index.html">Home</a>
+    <button
+      class="theme-toggle"
+      type="button"
+      data-theme-toggle
+      aria-label="Switch to dark mode"
+      title="Switch to dark mode"
+      aria-pressed="false">
+      <span data-theme-icon aria-hidden="true">☾</span>
+    </button>
     <a href="marketplace.html" class="header-cta">Explore Listings</a>
   </nav>
 </header>
@@ -240,7 +414,6 @@ footer strong{color:var(--orange);font-family:Manrope,sans-serif;font-size:19px;
       <div class="stat"><strong id="approvedListings">0</strong><span>Approved Listings</span></div>
     </div>
 
-    <!-- SERVICE PROVIDER REGISTRATION -->
     <section class="panel" id="providerSection">
       <h2>Become a TROVIA Service Provider</h2>
       <p class="intro">Use your existing TROVIA account to register your business or professional service. You do not need another account.</p>
@@ -271,7 +444,6 @@ footer strong{color:var(--orange);font-family:Manrope,sans-serif;font-size:19px;
       <div id="providerNoApplication" class="empty hidden">Your provider application information will appear here.</div>
     </section>
 
-    <!-- TROVIA TRADE-IN -->
     <section class="panel" id="tradeInSection">
       <h2>TROVIA Trade-In</h2>
       <p class="intro">Exchange an item you own for something you need. Individuals can participate, and exchanges can be across different categories.</p>
@@ -362,7 +534,6 @@ footer strong{color:var(--orange);font-family:Manrope,sans-serif;font-size:19px;
       </form>
     </section>
 
-    <!-- EXISTING PROPERTY AND MARKETPLACE LISTING FORM -->
     <section class="panel">
       <h2>Create a Listing</h2>
       <p class="intro">Choose what you want to post. The form will automatically show the relevant fields.</p>
