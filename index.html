@@ -12,9 +12,6 @@
 
 <title>TROVIA | Find It. Connect. Get It Done.</title>
 
-<!-- Apply the saved theme early -->
-<script src="theme.js"></script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -146,36 +143,6 @@ img{max-width:100%;display:block}
   background:white;
   color:var(--ink);
   font-size:22px;
-}
-
-/* THEME TOGGLE */
-
-.theme-toggle{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-  width:42px;
-  height:42px;
-  padding:0;
-  border:1px solid var(--line);
-  border-radius:50%;
-  background:white;
-  color:var(--ink);
-  font-size:20px;
-  line-height:1;
-  transition:background .2s,border-color .2s,transform .2s;
-}
-
-.theme-toggle:hover{
-  border-color:var(--orange);
-  background:var(--orange-soft);
-  transform:translateY(-2px);
-}
-
-.theme-toggle span{
-  display:block;
-  line-height:1;
 }
 
 /* HERO */
@@ -891,11 +858,6 @@ footer{
 
   .nav-links .nav-cta{text-align:center}
 
-  .nav-links .theme-toggle{
-    align-self:flex-start;
-    margin:5px 8px;
-  }
-
   .hero{min-height:500px}
 
   .hero-content{padding:68px 0}
@@ -987,9 +949,6 @@ footer{
 }
 </style>
 
-<!-- Shared TROVIA theme styles: keep after the homepage styles -->
-<link rel="stylesheet" href="theme.css">
-
 </head>
 
 <body>
@@ -1015,18 +974,6 @@ footer{
       <a href="#grow">Partner with us</a>
       <a href="#contact">Contact</a>
       <a href="post.html">My Account</a>
-
-      <!-- Light and dark mode toggle -->
-      <button
-        class="theme-toggle"
-        type="button"
-        data-theme-toggle
-        aria-label="Switch to dark mode"
-        title="Switch to dark mode"
-        aria-pressed="false">
-        <span data-theme-icon aria-hidden="true">☾</span>
-      </button>
-
       <a class="nav-cta" href="post.html">List an item</a>
     </nav>
 
@@ -1565,10 +1512,6 @@ document.addEventListener("DOMContentLoaded",function(){
 
     nav.querySelectorAll("a").forEach(link=>{
       link.addEventListener("click",closeNav);
-    });
-
-    nav.querySelectorAll("[data-theme-toggle]").forEach(button=>{
-      button.addEventListener("click",closeNav);
     });
 
     document.addEventListener("keydown",event=>{
