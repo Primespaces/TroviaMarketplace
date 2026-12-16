@@ -8,9 +8,6 @@
 <meta name="description" content="Discover properties, products, services, equipment, taskers and Trade-In opportunities across Kenya with TROVIA.">
 <meta name="theme-color" content="#F36B35">
 
-<!-- TROVIA SHARED THEME MANAGER -->
-<script src="theme.js"></script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -51,33 +48,6 @@ nav a:hover,nav a.active{color:var(--orange-dark)}
 nav a.nav-post{background:var(--orange);color:white;padding:11px 19px;border-radius:9px}
 nav a.nav-post:hover{background:var(--orange-dark);color:white}
 .menu-toggle{display:none;background:transparent;border:0;color:var(--charcoal);font-size:27px}
-
-/* SHARED LIGHT / DARK MODE CONTROL */
-.theme-toggle{
-width:42px;
-height:42px;
-flex-shrink:0;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-border:1px solid var(--border);
-border-radius:50%;
-background:white;
-color:var(--charcoal);
-font-size:21px;
-line-height:1;
-transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
-}
-.theme-toggle:hover{
-border-color:var(--orange);
-color:var(--orange-dark);
-transform:translateY(-2px);
-}
-.theme-toggle span{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-}
 
 .hero{position:relative;overflow:hidden;padding:76px 0 70px;background:var(--ivory)}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,248,245,.98),rgba(250,248,245,.91) 48%,rgba(250,248,245,.25)),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85") center/cover}
@@ -272,7 +242,6 @@ nav{display:none;position:absolute;top:73px;left:0;width:100%;padding:20px 5%;ba
 nav.menu-open{display:flex}
 nav a{padding:7px;font-size:13px}
 nav a.nav-post{text-align:center}
-.theme-toggle{align-self:flex-start;margin:3px 7px}
 .hero{padding:55px 0 48px}
 .hero::before{background:linear-gradient(90deg,rgba(250,248,245,.98),rgba(250,248,245,.83)),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80") center/cover}
 .hero h1{letter-spacing:-1.5px}
@@ -303,9 +272,6 @@ nav a.nav-post{text-align:center}
 *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
-
-<!-- TROVIA SHARED THEME STYLES -->
-<link rel="stylesheet" href="theme.css">
 </head>
 
 <body>
@@ -319,18 +285,6 @@ nav a.nav-post{text-align:center}
 <a href="index.html#properties">Properties</a>
 <a href="index.html#grow">Partner with us</a>
 <a href="index.html#contact">Contact</a>
-
-<!-- LIGHT / DARK MODE TOGGLE -->
-<button
-class="theme-toggle"
-type="button"
-data-theme-toggle
-aria-label="Switch to dark mode"
-title="Switch to dark mode"
-aria-pressed="false">
-<span data-theme-icon aria-hidden="true">☾</span>
-</button>
-
 <a href="post.html" class="nav-post">List an item</a>
 </nav>
 </div>
@@ -483,7 +437,7 @@ document.addEventListener("DOMContentLoaded",async function(){
 "use strict";
 
 const SUPABASE_URL="https://djncwfwrjdvpcjwwzsui.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_4MqW4L4i0YSmEu5AsytG7A_LwK0RPGi";
+const SUPABASE_ANON_KEY="sb_publishable_4MqW4L4i0SmEu5AsytG7A_LwK0RPGi";
 const MEDIA_STORAGE_BUCKET="property-photos";
 const TROVIA_WHATSAPP_NUMBER="254758871230";
 
