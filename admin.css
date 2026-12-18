@@ -3,7 +3,7 @@
 
 /* =========================================
    TROVIA ADMIN DASHBOARD
-   Orange and White Light Theme
+   Orange and White Theme
    ========================================= */
 
 :root {
@@ -16,7 +16,6 @@
     --orange-dark: #E95424;
     --orange-light: #FFF0E8;
 
-    /* Compatibility variables */
     --olive: #FF6B35;
     --olive-dark: #E95424;
     --olive-light: #FFF0E8;
@@ -45,7 +44,13 @@ html {
 
 body {
     margin: 0;
-    background: var(--background);
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, .76),
+            rgba(255, 255, 255, .82)
+        ),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1900&q=90")
+        center center / cover fixed no-repeat;
     font-family: 'DM Sans', sans-serif;
     color: var(--text);
     -webkit-font-smoothing: antialiased;
@@ -70,6 +75,7 @@ a {
 .admin-layout {
     display: flex;
     min-height: 100vh;
+    background: transparent;
 }
 
 /* =========================================
@@ -262,6 +268,7 @@ a {
     width: calc(100% - var(--sidebar-width));
     min-height: 100vh;
     padding: 30px 36px;
+    background: transparent;
 }
 
 .topbar {
@@ -270,6 +277,7 @@ a {
     justify-content: space-between;
     margin-bottom: 28px;
     gap: 15px;
+    background: transparent;
 }
 
 .topbar-left {
@@ -351,7 +359,7 @@ a {
 }
 
 /* =========================================
-   LOGIN SCREEN — ORIGINAL BASE STYLES
+   LOGIN SCREEN
    ========================================= */
 
 .login-container {
@@ -1257,13 +1265,6 @@ button:disabled {
    PREMIUM ADMIN LOGIN — HERO DESIGN
    ========================================= */
 
-/*
-   When the login screen is visible:
-   - Hide the dashboard sidebar and top navigation.
-   - Use the homepage hero photograph as the background.
-   - Display the login card over the photograph.
-*/
-
 body:has(#loginBox:not([style*="display: none"])) .sidebar,
 body:has(#loginBox:not([style*="display: none"])) .topbar,
 body:has(#loginBox:not([style*="display: none"])) .admin-footer,
@@ -1283,7 +1284,7 @@ body:has(#loginBox:not([style*="display: none"])) .main-content {
     min-height: 100vh;
 }
 
-/* Full-screen homepage photograph */
+/* LOGIN BACKGROUND */
 
 body:has(#loginBox:not([style*="display: none"])) .login-container {
     position: fixed;
@@ -1309,7 +1310,7 @@ body:has(#loginBox:not([style*="display: none"])) .login-container {
         center / cover no-repeat;
 }
 
-/* Welcome message on the left */
+/* LOGIN WELCOME MESSAGE */
 
 body:has(#loginBox:not([style*="display: none"])) .login-container::before {
     content: "TROVIA ADMINISTRATION\A\AYour marketplace.\AYour control centre.\A\AManage listings, connect with customers and oversee marketplace activity from one secure place.";
@@ -1329,7 +1330,7 @@ body:has(#loginBox:not([style*="display: none"])) .login-container::before {
     text-shadow: 0 2px 18px rgba(0, 0, 0, .25);
 }
 
-/* Login card */
+/* LOGIN CARD */
 
 body:has(#loginBox:not([style*="display: none"])) .login-card {
     position: relative;
@@ -1389,7 +1390,7 @@ body:has(#loginBox:not([style*="display: none"])) .login-card input:focus {
     box-shadow: 0 0 0 4px rgba(255, 107, 53, .11);
 }
 
-/* Password visibility icon */
+/* PASSWORD VISIBILITY ICON */
 
 body:has(#loginBox:not([style*="display: none"])) .password-toggle svg {
     width: 19px;
@@ -1401,7 +1402,7 @@ body:has(#loginBox:not([style*="display: none"])) .password-toggle svg {
     stroke-linejoin: round;
 }
 
-/* Sign-in button */
+/* SIGN-IN BUTTON */
 
 body:has(#loginBox:not([style*="display: none"])) #loginButton {
     min-height: 49px;
@@ -1423,7 +1424,7 @@ body:has(#loginBox:not([style*="display: none"])) .login-footer {
 }
 
 /* =========================================
-   HERO LOGIN — TABLET AND MOBILE
+   LOGIN — TABLET AND MOBILE
    ========================================= */
 
 @media (max-width: 900px) {
@@ -1457,7 +1458,7 @@ body:has(#loginBox:not([style*="display: none"])) .login-footer {
     }
 }
 
-/* Short desktop screens */
+/* SHORT DESKTOP SCREENS */
 
 @media (max-height: 650px) and (min-width: 901px) {
     body:has(#loginBox:not([style*="display: none"])) .login-container {
@@ -1467,5 +1468,50 @@ body:has(#loginBox:not([style*="display: none"])) .login-footer {
     body:has(#loginBox:not([style*="display: none"])) .login-card {
         padding-top: 25px;
         padding-bottom: 25px;
+    }
+}
+
+/* =========================================
+   DASHBOARD BACKGROUND IMAGE
+   Visible after successful login
+   ========================================= */
+
+/*
+   The body photograph remains behind the dashboard.
+   The sidebar and dashboard cards stay solid white
+   to maintain readability.
+*/
+
+body:not(:has(#loginBox:not([style*="display: none"]))) {
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, .76),
+            rgba(255, 255, 255, .82)
+        ),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1900&q=90")
+        center center / cover fixed no-repeat;
+}
+
+body:not(:has(#loginBox:not([style*="display: none"]))) .admin-layout,
+body:not(:has(#loginBox:not([style*="display: none"]))) .main-content {
+    background: transparent;
+}
+
+body:not(:has(#loginBox:not([style*="display: none"]))) .sidebar {
+    background: #ffffff;
+}
+
+body:not(:has(#loginBox:not([style*="display: none"]))) .stat-card,
+body:not(:has(#loginBox:not([style*="display: none"]))) .chart-card,
+body:not(:has(#loginBox:not([style*="display: none"]))) .panel-card,
+body:not(:has(#loginBox:not([style*="display: none"]))) .table-card {
+    background: #ffffff;
+}
+
+/* Mobile background compatibility */
+
+@media (max-width: 900px) {
+    body:not(:has(#loginBox:not([style*="display: none"]))) {
+        background-attachment: scroll;
     }
 }
