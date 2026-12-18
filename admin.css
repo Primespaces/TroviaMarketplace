@@ -16,7 +16,7 @@
     --orange-dark: #E95424;
     --orange-light: #FFF0E8;
 
-    /* Compatibility variables used by existing styles */
+    /* Compatibility variables */
     --olive: #FF6B35;
     --olive-dark: #E95424;
     --olive-light: #FFF0E8;
@@ -72,7 +72,9 @@ a {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+/* =========================================
+   SIDEBAR
+   ========================================= */
 
 .sidebar {
     width: var(--sidebar-width);
@@ -251,7 +253,9 @@ a {
     display: none;
 }
 
-/* MAIN CONTENT */
+/* =========================================
+   MAIN CONTENT
+   ========================================= */
 
 .main-content {
     margin-left: var(--sidebar-width);
@@ -346,7 +350,9 @@ a {
     font-size: 18px;
 }
 
-/* LOGIN SCREEN */
+/* =========================================
+   LOGIN SCREEN — ORIGINAL BASE STYLES
+   ========================================= */
 
 .login-container {
     display: flex;
@@ -486,7 +492,9 @@ a {
     font-size: 11px;
 }
 
-/* WELCOME PANEL */
+/* =========================================
+   WELCOME PANEL
+   ========================================= */
 
 .welcome-panel {
     background: var(--surface);
@@ -571,7 +579,9 @@ a {
     background: var(--orange-dark);
 }
 
-/* SECTIONS */
+/* =========================================
+   SECTIONS
+   ========================================= */
 
 .admin-section {
     display: none;
@@ -600,7 +610,9 @@ a {
     line-height: 1.6;
 }
 
-/* STATISTICS */
+/* =========================================
+   STATISTICS
+   ========================================= */
 
 .stats-grid {
     display: grid;
@@ -705,7 +717,9 @@ a {
     font-size: 10px;
 }
 
-/* CHARTS */
+/* =========================================
+   CHARTS
+   ========================================= */
 
 .charts-grid {
     display: grid;
@@ -789,7 +803,9 @@ a {
     line-height: 1.7;
 }
 
-/* TABLES */
+/* =========================================
+   TABLES
+   ========================================= */
 
 .table-heading {
     display: flex;
@@ -870,7 +886,9 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
-/* STATUS BADGES */
+/* =========================================
+   STATUS BADGES
+   ========================================= */
 
 .status-badge {
     display: inline-flex;
@@ -920,7 +938,9 @@ tbody tr:last-child td {
     color: #806B8C;
 }
 
-/* ACTION BUTTONS */
+/* =========================================
+   ACTION BUTTONS
+   ========================================= */
 
 .admin-actions {
     display: flex;
@@ -963,7 +983,9 @@ tbody tr:last-child td {
     border-color: #EFD2CE;
 }
 
-/* GENERAL FORM CONTROLS */
+/* =========================================
+   GENERAL FORM CONTROLS
+   ========================================= */
 
 input,
 select,
@@ -982,7 +1004,9 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+   ========================================= */
 
 .admin-footer {
     display: flex;
@@ -995,7 +1019,9 @@ button:disabled {
     font-size: 10px;
 }
 
-/* SCROLLBAR */
+/* =========================================
+   SCROLLBAR
+   ========================================= */
 
 .sidebar::-webkit-scrollbar,
 .table-wrapper::-webkit-scrollbar {
@@ -1009,7 +1035,9 @@ button:disabled {
     border-radius: 10px;
 }
 
-/* TABLET */
+/* =========================================
+   TABLET
+   ========================================= */
 
 @media (max-width: 1200px) {
     .stats-grid {
@@ -1021,7 +1049,9 @@ button:disabled {
     }
 }
 
-/* MOBILE NAVIGATION */
+/* =========================================
+   MOBILE NAVIGATION
+   ========================================= */
 
 @media (max-width: 900px) {
     .sidebar {
@@ -1089,7 +1119,9 @@ button:disabled {
     }
 }
 
-/* SMALL MOBILE */
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
 
 @media (max-width: 600px) {
     .main-content {
@@ -1203,7 +1235,9 @@ button:disabled {
     }
 }
 
-/* EXTRA SMALL SCREENS */
+/* =========================================
+   EXTRA SMALL SCREENS
+   ========================================= */
 
 @media (max-width: 360px) {
     .stats-grid {
@@ -1216,5 +1250,222 @@ button:disabled {
 
     .main-content {
         padding: 12px;
+    }
+}
+
+/* =========================================
+   PREMIUM ADMIN LOGIN — HERO DESIGN
+   ========================================= */
+
+/*
+   When the login screen is visible:
+   - Hide the dashboard sidebar and top navigation.
+   - Use the homepage hero photograph as the background.
+   - Display the login card over the photograph.
+*/
+
+body:has(#loginBox:not([style*="display: none"])) .sidebar,
+body:has(#loginBox:not([style*="display: none"])) .topbar,
+body:has(#loginBox:not([style*="display: none"])) .admin-footer,
+body:has(#loginBox:not([style*="display: none"])) .sidebar-overlay {
+    display: none !important;
+}
+
+body:has(#loginBox:not([style*="display: none"])) .admin-layout {
+    display: block;
+    min-height: 100vh;
+}
+
+body:has(#loginBox:not([style*="display: none"])) .main-content {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Full-screen homepage photograph */
+
+body:has(#loginBox:not([style*="display: none"])) .login-container {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    min-height: 100vh;
+    width: 100%;
+    padding: 50px clamp(25px, 7vw, 110px);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    overflow-y: auto;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(25, 23, 21, .82) 0%,
+            rgba(32, 28, 25, .68) 43%,
+            rgba(32, 28, 25, .30) 72%,
+            rgba(32, 28, 25, .18) 100%
+        ),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1900&q=90")
+        center / cover no-repeat;
+}
+
+/* Welcome message on the left */
+
+body:has(#loginBox:not([style*="display: none"])) .login-container::before {
+    content: "TROVIA ADMINISTRATION\A\AYour marketplace.\AYour control centre.\A\AManage listings, connect with customers and oversee marketplace activity from one secure place.";
+    white-space: pre-line;
+    position: absolute;
+    left: clamp(25px, 8vw, 125px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(45%, 570px);
+    color: #ffffff;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(19px, 2.1vw, 29px);
+    font-weight: 600;
+    line-height: 1.65;
+    letter-spacing: -.5px;
+    z-index: 1;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .25);
+}
+
+/* Login card */
+
+body:has(#loginBox:not([style*="display: none"])) .login-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    margin: 0;
+    padding: 42px 38px;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 23px;
+    background: rgba(255, 255, 255, .97);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .24);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+body:has(#loginBox:not([style*="display: none"])) .login-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 19px;
+    font-size: 29px;
+    background: linear-gradient(135deg, #FF814F, #E95424);
+    box-shadow: 0 9px 22px rgba(233, 84, 36, .22);
+}
+
+body:has(#loginBox:not([style*="display: none"])) .login-overline {
+    display: inline-block;
+    margin-top: 20px;
+    color: #E95424;
+    letter-spacing: 2px;
+}
+
+body:has(#loginBox:not([style*="display: none"])) .login-card h2 {
+    margin-top: 13px;
+    font-size: 28px;
+    letter-spacing: -.8px;
+}
+
+body:has(#loginBox:not([style*="display: none"])) .login-card p {
+    margin-top: 9px;
+    margin-bottom: 25px;
+}
+
+body:has(#loginBox:not([style*="display: none"])) .login-card label {
+    color: #383838;
+}
+
+body:has(#loginBox:not([style*="display: none"])) .login-card input {
+    min-height: 48px;
+    border-color: #E8E8E8;
+    background: #FFFEFD;
+    border-radius: 11px;
+}
+
+body:has(#loginBox:not([style*="display: none"])) .login-card input:focus {
+    border-color: #FF6B35;
+    box-shadow: 0 0 0 4px rgba(255, 107, 53, .11);
+}
+
+/* Password visibility icon */
+
+body:has(#loginBox:not([style*="display: none"])) .password-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Sign-in button */
+
+body:has(#loginBox:not([style*="display: none"])) #loginButton {
+    min-height: 49px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #FF814F, #E95424);
+    box-shadow: 0 8px 18px rgba(233, 84, 36, .19);
+    font-size: 13px;
+    letter-spacing: .2px;
+}
+
+body:has(#loginBox:not([style*="display: none"])) #loginButton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 11px 22px rgba(233, 84, 36, .25);
+}
+
+body:has(#loginBox:not([style*="display: none"])) .login-footer {
+    color: #929292;
+    letter-spacing: .7px;
+}
+
+/* =========================================
+   HERO LOGIN — TABLET AND MOBILE
+   ========================================= */
+
+@media (max-width: 900px) {
+    body:has(#loginBox:not([style*="display: none"])) .login-container {
+        justify-content: center;
+        padding: 35px 22px;
+        background-position: center;
+    }
+
+    body:has(#loginBox:not([style*="display: none"])) .login-container::before {
+        display: none;
+    }
+
+    body:has(#loginBox:not([style*="display: none"])) .login-card {
+        max-width: 430px;
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(#loginBox:not([style*="display: none"])) .login-container {
+        padding: 20px 15px;
+    }
+
+    body:has(#loginBox:not([style*="display: none"])) .login-card {
+        padding: 32px 23px;
+        border-radius: 19px;
+    }
+
+    body:has(#loginBox:not([style*="display: none"])) .login-card h2 {
+        font-size: 24px;
+    }
+}
+
+/* Short desktop screens */
+
+@media (max-height: 650px) and (min-width: 901px) {
+    body:has(#loginBox:not([style*="display: none"])) .login-container {
+        align-items: flex-start;
+    }
+
+    body:has(#loginBox:not([style*="display: none"])) .login-card {
+        padding-top: 25px;
+        padding-bottom: 25px;
     }
 }
