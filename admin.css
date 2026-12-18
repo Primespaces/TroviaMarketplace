@@ -1,21 +1,36 @@
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   TROVIA ADMIN DASHBOARD
+   Orange and White Light Theme
+   ========================================= */
 
 :root {
     --white: #ffffff;
-    --background: #fafaf7;
-    --surface: #f5f4ef;
-    --surface-two: #eeede6;
-    --olive: #66745a;
-    --olive-dark: #536247;
-    --olive-light: #edf0e9;
-    --sage: #a0a98f;
-    --charcoal: #252821;
-    --text: #30332d;
-    --muted: #85877f;
-    --border: #e9e8e1;
+    --background: #ffffff;
+    --surface: #FFF3EA;
+    --surface-two: #FFF8F3;
+
+    --orange: #FF6B35;
+    --orange-dark: #E95424;
+    --orange-light: #FFF0E8;
+
+    /* Compatibility variables used by existing styles */
+    --olive: #FF6B35;
+    --olive-dark: #E95424;
+    --olive-light: #FFF0E8;
+    --sage: #FFC857;
+
+    --charcoal: #252525;
+    --text: #414141;
+    --muted: #777777;
+    --border: #EEEEEE;
+
     --green: #278653;
-    --red: #c84b43;
-    --amber: #b98235;
+    --red: #C84B43;
+    --amber: #B98235;
+
     --shadow: 0 8px 28px rgba(37, 37, 37, 0.045);
     --sidebar-width: 260px;
 }
@@ -85,7 +100,7 @@ a {
 .login-logo {
     width: 45px;
     height: 45px;
-    background: var(--olive);
+    background: var(--orange);
     border-radius: 14px;
     display: grid;
     place-items: center;
@@ -126,7 +141,7 @@ a {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.8px;
-    color: #a0a096;
+    color: #999999;
     padding: 12px 12px 10px;
     line-height: 1.4;
 }
@@ -135,7 +150,7 @@ a {
     width: 100%;
     background: transparent;
     border: none;
-    color: #77796f;
+    color: #777777;
     padding: 12px 13px;
     border-radius: 11px;
     text-align: left;
@@ -158,12 +173,12 @@ a {
 
 .nav-btn:hover {
     background: var(--surface);
-    color: var(--olive-dark);
+    color: var(--orange-dark);
 }
 
 .nav-btn.active {
-    background: var(--olive-light);
-    color: var(--olive-dark);
+    background: var(--orange-light);
+    color: var(--orange-dark);
     font-weight: 700;
 }
 
@@ -182,7 +197,7 @@ a {
     background: var(--surface);
     padding: 17px;
     border-radius: 14px;
-    color: #73766a;
+    color: #737373;
     line-height: 1.7;
     font-size: 12px;
     margin-bottom: 18px;
@@ -205,8 +220,8 @@ a {
     display: grid;
     place-items: center;
     border-radius: 10px;
-    background: #e5e9df;
-    color: var(--olive-dark);
+    background: #FFE2D3;
+    color: var(--orange-dark);
     font-size: 17px;
 }
 
@@ -215,7 +230,7 @@ a {
     padding: 12px;
     border: 1px solid var(--border);
     background: var(--white);
-    color: #77796f;
+    color: #777777;
     border-radius: 11px;
     font-size: 13px;
     font-weight: 600;
@@ -223,8 +238,8 @@ a {
 }
 
 .logout-btn:hover {
-    background: #fff1ef;
-    border-color: #f0d2ce;
+    background: #FFF1EF;
+    border-color: #F0D2CE;
     color: var(--red);
 }
 
@@ -297,7 +312,7 @@ a {
     border-radius: 30px;
     font-size: 11px;
     font-weight: 600;
-    color: #6e7168;
+    color: #6e6e6e;
 }
 
 .online-dot,
@@ -313,8 +328,8 @@ a {
     width: 39px;
     height: 39px;
     border-radius: 50%;
-    background: var(--olive-light);
-    color: var(--olive-dark);
+    background: var(--orange-light);
+    color: var(--orange-dark);
     display: grid;
     place-items: center;
     font-weight: 800;
@@ -362,7 +377,7 @@ a {
 
 .login-overline,
 .section-overline {
-    color: var(--olive);
+    color: var(--orange-dark);
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.8px;
@@ -391,14 +406,14 @@ a {
     display: block;
     font-size: 12px;
     font-weight: 700;
-    color: #55584f;
+    color: #555555;
     margin: 16px 0 8px;
 }
 
 .login-card input {
     width: 100%;
     padding: 13px 14px;
-    border: 1px solid #e4e4dc;
+    border: 1px solid #E4E4E4;
     border-radius: 10px;
     outline: none;
     background: #fff;
@@ -408,8 +423,8 @@ a {
 }
 
 .login-card input:focus {
-    border-color: var(--olive);
-    box-shadow: 0 0 0 3px rgba(102, 116, 90, .10);
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, .12);
 }
 
 .password-field {
@@ -429,7 +444,7 @@ a {
     transform: translateY(-50%);
     border: none;
     background: transparent;
-    color: #85877f;
+    color: #858585;
     padding: 7px;
     border-radius: 7px;
     font-size: 15px;
@@ -437,14 +452,14 @@ a {
 
 .password-toggle:hover {
     background: var(--surface);
-    color: var(--olive-dark);
+    color: var(--orange-dark);
 }
 
 #loginButton {
     width: 100%;
     margin-top: 23px;
     padding: 14px;
-    background: var(--olive);
+    background: var(--orange);
     color: white;
     border: none;
     border-radius: 11px;
@@ -454,7 +469,7 @@ a {
 }
 
 #loginButton:hover {
-    background: var(--olive-dark);
+    background: var(--orange-dark);
 }
 
 #message {
@@ -467,7 +482,7 @@ a {
     margin-top: 25px;
     padding-top: 17px;
     border-top: 1px solid var(--border);
-    color: #a0a096;
+    color: #999999;
     font-size: 11px;
 }
 
@@ -476,7 +491,7 @@ a {
 .welcome-panel {
     background: var(--surface);
     color: var(--charcoal);
-    border: 1px solid var(--border);
+    border: 1px solid #FFE2D3;
     border-radius: 20px;
     padding: 28px 30px;
     display: flex;
@@ -494,7 +509,7 @@ a {
     width: 240px;
     height: 240px;
     border-radius: 50%;
-    border: 1px solid rgba(102, 116, 90, .12);
+    border: 1px solid rgba(255, 107, 53, .15);
     right: -75px;
     top: -110px;
     pointer-events: none;
@@ -506,7 +521,7 @@ a {
 }
 
 .welcome-label {
-    color: var(--olive-dark);
+    color: var(--orange-dark);
     letter-spacing: 1.8px;
     font-size: 10px;
     font-weight: 800;
@@ -521,7 +536,7 @@ a {
 
 .welcome-panel p {
     margin: 0;
-    color: #77796f;
+    color: #777777;
     font-size: 13px;
     line-height: 1.7;
 }
@@ -534,12 +549,12 @@ a {
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    background: rgba(102, 116, 90, .07);
+    background: rgba(255, 107, 53, .09);
     pointer-events: none;
 }
 
 .refresh-btn {
-    background: var(--olive);
+    background: var(--orange);
     color: white;
     border: none;
     border-radius: 10px;
@@ -553,7 +568,7 @@ a {
 }
 
 .refresh-btn:hover {
-    background: var(--olive-dark);
+    background: var(--orange-dark);
 }
 
 /* SECTIONS */
@@ -633,36 +648,40 @@ a {
     flex-shrink: 0;
 }
 
-.stat-icon.olive,
+.stat-icon.olive {
+    background: #FFF0E8;
+    color: var(--orange-dark);
+}
+
 .stat-icon.green {
-    background: #edf1e9;
-    color: var(--olive-dark);
+    background: #EAF3EC;
+    color: #39764D;
 }
 
 .stat-icon.orange,
 .stat-icon.amber {
-    background: #f7efe4;
-    color: #a87536;
+    background: #FFF3EA;
+    color: #B87535;
 }
 
 .stat-icon.blue,
 .stat-icon.cyan {
-    background: #edf1ee;
-    color: #5f8175;
+    background: #EDF1F8;
+    color: #54749A;
 }
 
 .stat-icon.purple {
-    background: #f0edf2;
-    color: #806b8c;
+    background: #F0EDF5;
+    color: #806B8C;
 }
 
 .stat-icon.pink {
-    background: #f8edf0;
-    color: #ad6f7e;
+    background: #F8EDF0;
+    color: #AD6F7E;
 }
 
 .stat-icon.red {
-    background: #faeeee;
+    background: #FAEEEE;
     color: var(--red);
 }
 
@@ -682,7 +701,7 @@ a {
 }
 
 .stat-foot {
-    color: #a0a096;
+    color: #999999;
     font-size: 10px;
 }
 
@@ -753,7 +772,7 @@ a {
 .text-btn {
     border: none;
     background: none;
-    color: var(--olive-dark);
+    color: var(--orange-dark);
     font-size: 11px;
     font-weight: 800;
     padding: 7px;
@@ -816,7 +835,7 @@ table {
 }
 
 thead {
-    background: #f8f8f4;
+    background: #FFF8F3;
 }
 
 th {
@@ -825,7 +844,7 @@ th {
     font-size: 10px;
     letter-spacing: .7px;
     text-transform: uppercase;
-    color: #85877f;
+    color: #777777;
     font-weight: 800;
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
@@ -834,8 +853,8 @@ th {
 td {
     padding: 15px 16px;
     font-size: 11px;
-    border-bottom: 1px solid #f0efe9;
-    color: #55584f;
+    border-bottom: 1px solid #F0F0F0;
+    color: #555555;
     vertical-align: middle;
 }
 
@@ -844,7 +863,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-    background: #fafaf7;
+    background: #FFFAF7;
 }
 
 tbody tr:last-child td {
@@ -861,44 +880,44 @@ tbody tr:last-child td {
     font-size: 10px;
     font-weight: 700;
     text-transform: capitalize;
-    background: #f0f0eb;
-    color: #73766a;
+    background: #F0F0F0;
+    color: #737373;
     white-space: nowrap;
 }
 
 .status-approved,
 .status-resolved,
 .status-completed {
-    background: #eaf3ec;
-    color: #39764d;
+    background: #EAF3EC;
+    color: #39764D;
 }
 
 .status-pending,
 .status-new,
 .status-open {
-    background: #f8f0e3;
-    color: #a87536;
+    background: #FFF3E0;
+    color: #A87536;
 }
 
 .status-rejected,
 .status-suspended,
 .status-dismissed,
 .status-disputed {
-    background: #faecea;
-    color: #b34d45;
+    background: #FAECEA;
+    color: #B34D45;
 }
 
 .status-reviewing,
 .status-investigating,
 .status-negotiation {
-    background: #edf0eb;
-    color: #617458;
+    background: #FFF0E8;
+    color: #B85A30;
 }
 
 .status-contacted,
 .status-confirmed {
-    background: #f0edf3;
-    color: #806b8c;
+    background: #F0EDF3;
+    color: #806B8C;
 }
 
 /* ACTION BUTTONS */
@@ -910,9 +929,9 @@ tbody tr:last-child td {
 }
 
 .admin-action-btn {
-    border: 1px solid #e5e5dd;
+    border: 1px solid #E5E5E5;
     background: var(--white);
-    color: #65675e;
+    color: #656565;
     padding: 7px 10px;
     border-radius: 8px;
     font-size: 10px;
@@ -923,25 +942,25 @@ tbody tr:last-child td {
 
 .admin-action-btn:hover {
     background: var(--surface);
-    border-color: #d8d9ce;
+    border-color: #FFD2BE;
 }
 
 .admin-action-btn.approve {
-    background: #edf4ed;
-    color: #39764d;
-    border-color: #d5e6d6;
+    background: #EDF4ED;
+    color: #39764D;
+    border-color: #D5E6D6;
 }
 
 .admin-action-btn.reject {
-    background: #f8f0e3;
-    color: #a87536;
-    border-color: #ead9bb;
+    background: #FFF3E3;
+    color: #A87536;
+    border-color: #EAD9BB;
 }
 
 .admin-action-btn.delete {
-    background: #faecea;
-    color: #b34d45;
-    border-color: #efd2ce;
+    background: #FAECEA;
+    color: #B34D45;
+    border-color: #EFD2CE;
 }
 
 /* GENERAL FORM CONTROLS */
@@ -955,7 +974,7 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-    outline-color: var(--olive);
+    outline-color: var(--orange);
 }
 
 button:disabled {
@@ -972,7 +991,7 @@ button:disabled {
     border-top: 1px solid var(--border);
     padding: 21px 0;
     margin-top: 40px;
-    color: #a0a096;
+    color: #999999;
     font-size: 10px;
 }
 
@@ -986,7 +1005,7 @@ button:disabled {
 
 .sidebar::-webkit-scrollbar-thumb,
 .table-wrapper::-webkit-scrollbar-thumb {
-    background: #d8d9ce;
+    background: #E0E0E0;
     border-radius: 10px;
 }
 
@@ -1034,7 +1053,7 @@ button:disabled {
         display: block;
         position: fixed;
         inset: 0;
-        background: rgba(25, 28, 23, .35);
+        background: rgba(25, 25, 25, .35);
         z-index: 90;
         opacity: 0;
         visibility: hidden;
